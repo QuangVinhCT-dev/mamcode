@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none" role="img" aria-label="MầmCode">
+  <rect x="2" y="4" width="32" height="32" rx="9" fill="#10B981"/>
+  <path d="M18 28V16" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M18 20C14 20 11 17 11 13C15 13 18 16 18 20Z" fill="#ECFDF5"/>
+  <path d="M18 17C22 17 25 14 25 10C21 10 18 13 18 17Z" fill="#FFFFFF"/>
+  <text x="44" y="27" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="currentColor" letter-spacing="-0.5">Mầm<tspan fill="#10B981">Code</tspan></text>
+</svg>

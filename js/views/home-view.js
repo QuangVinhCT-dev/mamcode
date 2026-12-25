@@ -1,0 +1,64 @@
+/* Trang chủ MầmCode */
+(function () {
+  const MC = window.MamCode;
+
+  MC.views = MC.views || {};
+  MC.views.home = function (container) {
+    const esc = MC.utils.escapeHtml;
+    const totalDone = MC.storage.getTotalCompleted();
+    const streak = MC.storage.getStreak();
+    const allLessons = MC.getAllLessons().length;
+
+    const courseCards = MC.courseOrder.map(function (cid) {
+      const c = MC.getCourse(cid);
+      if (!c) return '';
+      const prog = MC.storage.getCourseProgress(cid);
+      const firstLesson = c.lessons && c.lessons[0];
+      const action = firstLesson
+        ? '<a class="btn btn-primary btn-sm" href="#/lesson/' + esc(firstLesson.id) + '">' + (prog.done > 0 ? 'Học tiếp' : 'Bắt đầu học') + '</a>'
+        : '<span class="badge">' + esc(c.plannedLabel || 'Sắp ra mắt') + '</span>';
+
+      return (
+        '<article class="card">' +
+          '<div class="course-icon" style="background:' + esc(c.color) + '">' + esc(c.badge) + '</div>' +
+          '<h3>' + esc(c.title) + '</h3>' +
+          '<p>' + esc(c.description) + '</p>' +
+          '<div class="muted" style="font-size:12.5px">' +
+            (c.lessons && c.lessons.length ? (prog.done + '/' + prog.total + ' bài hoàn thành') : esc(c.plannedLabel || 'Đang biên soạn')) +
+          '</div>' +
+          (c.lessons && c.lessons.length
+            ? '<div class="progress-bar"><div class="progress-bar__fill" style="width:' + prog.percent + '%"></div></div>'
+            : '') +
+          '<div style="margin-top:6px">' + action + '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    container.innerHTML =
+      '<div class="container">' +
+        '<section class="hero">' +
+          '<div>' +
+            '<span class="badge badge-brand">Học miễn phí • 100% tiếng Việt • Không cần cài đặt</span>' +
+            '<h1 class="hero__title">Gieo từng dòng code,<br><em>vững bước vào nghề</em> cùng MầmCode</h1>' +
+            '<p class="hero__desc">Lộ trình thực hành trực tiếp ngay trên trình duyệt từ HTML, CSS, JavaScript đến Python và kỹ năng phỏng vấn Junior — viết cho người Việt mới bắt đầu.</p>' +
+            '<div class="hero__actions">' +
+              '<a class="btn btn-primary btn-lg" href="#/lesson/html-01">Bắt đầu bài HTML đầu tiên</a>' +
+              '<a class="btn btn-secondary btn-lg" href="#/courses">Xem các khóa học</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-card">' +
+            '<div style="font-weight:800;margin-bottom:8px">Tiến độ của bạn</div>' +
+            '<div class="hero-card__row"><span>Bài đã hoàn thành</span><strong>' + totalDone + ' / ' + allLessons + '</strong></div>' +
+            '<div class="hero-card__row"><span>Chuỗi ngày học</span><strong>' + streak + ' ngày 🔥</strong></div>' +
+            '<div class="hero-card__row"><span>Chế độ chạy code</span><span class="badge badge-success">Sandbox an toàn</span></div>' +
+            '<div class="hero-card__row"><span>Lưu tiến độ</span><span class="badge">Trình duyệt + JSON</span></div>' +
+          '</div>' +
+        '</section>' +
+        '<section>' +
+          '<h2 class="section-title">Lộ trình 5 khóa học</h2>' +
+          '<p class="section-sub">Mỗi bài học là 1 màn hình 3 cột: Lý thuyết ngắn — Soạn code — Xem kết quả &amp; chấm tự động.</p>' +
+          '<div class="card-grid">' + courseCards + '</div>' +
+        '</section>' +
+      '</div>';
+  };
+})();

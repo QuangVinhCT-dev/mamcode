@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MầmCode — Học lập trình tương tác tiếng Việt</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Font tiếng Việt & font code từ Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- CodeMirror 5 (CDN jsDelivr) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-darker.min.css" />
+
+  <!-- Stylesheet của MầmCode -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/lesson.css" />
+  <link rel="stylesheet" href="css/editor-theme.css" /> 
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <a class="brand-link" href="#/">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="30" height="30" />
+        Mầm<span>Code</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#/" data-nav="home">Trang chủ</a>
+        <a href="#/courses" data-nav="courses">Khóa học</a>
+        <a href="#/glossary" data-nav="glossary"><span class="nav-label-hide-sm">Từ điển</span><span class="sr-only"> thuật ngữ</span></a>
+        <a href="#/progress" data-nav="progress">Tiến độ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-icon" data-action="toggle-theme" aria-label="Đổi chế độ Sáng/Tối">🌙</button>
+      </div>
+    </header>
+
+    <main id="app-main" class="app-main"></main>
+
+    <footer class="site-footer">
+      <strong>MầmCode</strong> — Gieo từng dòng code, vững bước vào nghề. Lưu tiến độ cục bộ trên trình duyệt của bạn.
+    </footer>
+  </div>
+
+  <!-- CodeMirror 5 Core & Modes (CDN jsDelivr) -->
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closetag.min.js"></script>
+
+  <!-- Core -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/router.js"></script>
+
+  <!-- Engine -->
+  <script src="js/engine/error-translator.js"></script>
+  <script src="js/engine/editor.js"></script>
+  <script src="js/engine/web-runner.js"></script>
+  <script src="js/engine/grader.js"></script>
+
+  <!-- Dữ liệu khóa học (chỉ mục + từng chương) -->
+  <script src="content/html.js"></script>
+  <script src="content/html/ch01-co-ban.js"></script>
+  <script src="content/html/ch02-cau-truc.js"></script>
+  <script src="content/html/ch03-lien-ket-anh-bang.js"></script>
+  <script src="content/html/ch04-form.js"></script>
+  <script src="content/html/ch05-semantic-a11y.js"></script>
+  <script src="content/html/ch06-project-cv.js"></script>
+  <script src="content/css.js"></script>
+  <script src="content/css/ch01-selector-mau.js"></script>
+  <script src="content/css/ch02-box-model.js"></script>
+  <script src="content/css/ch03-display-pos.js"></script>
+  <script src="content/css/ch04-flexbox.js"></script>
+  <script src="content/css/ch05-grid-responsive.js"></script>
+  <script src="content/css/ch06-project-landing.js"></script>
+  <script src="content/js.js"></script>
+  <script src="content/js/ch01-co-ban.js"></script>
+  <script src="content/js/ch02-dieu-kien-lap.js"></script>
+  <script src="content/js/ch03-ham.js"></script>
+  <script src="content/js/ch04-mang-object-es6.js"></script>
+  <script src="content/js/ch05-array-methods.js"></script>
+  <script src="content/js/ch06-dom-events.js"></script>
+  <script src="content/js/ch07-async-debug.js"></script>
+  <script src="content/js/ch08-project-todo.js"></script>
+  <script src="content/python.js"></script>
+  <script src="content/career.js"></script>
+
+  <!-- Từ điển tự động & Giao diện -->
+  <script src="js/glossary.js"></script>
+  <script src="js/views/home-view.js"></script>
+  <script src="js/views/courses-view.js"></script>
+  <script src="js/views/lesson-sidebar.js"></script>
+  <script src="js/views/lesson-view.js"></script>
+  <script src="js/views/glossary-view.js"></script>
+  <script src="js/views/progress-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MầmCode — Kiểm tra lời giải mẫu tự động</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1100px; margin: 28px auto; padding: 0 16px; color: #0f172a; background: #f8fafc; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 12px; padding: 12px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .toolbar button, .toolbar input { font: inherit; border: 1px solid #94a3b8; border-radius: 6px; padding: 7px 10px; background: #fff; color: #0f172a; }
+    .toolbar button { cursor: pointer; }
+    .toolbar button:hover, .toolbar button.active { background: #dbeafe; border-color: #2563eb; }
+    .toolbar input { flex: 1 1 230px; min-width: 180px; }
+    .toolbar input:focus, .toolbar button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .url-status { flex-basis: 100%; margin: 0; color: #92400e; font-size: 12px; }
+    .summary { padding: 14px 16px; border-radius: 10px; margin: 14px 0 20px; font-weight: 700; background: #e2e8f0; }
+    .summary.ok { background: #dcfce7; color: #166534; }
+    .summary.fail { background: #fee2e2; color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #f1f5f9; }
+    .pass { color: #16a34a; font-weight: 700; }
+    .bad { color: #dc2626; font-weight: 700; }
+    .err { font-size: 12.5px; color: #991b1b; margin-top: 4px; }
+    .err-detail { margin: 3px 0 0 18px; color: #475569; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+    .muted { color: #64748b; font-size: 13px; }
+    .results-wrap { overflow-x: auto; }
+    @media (max-width: 640px) { body { margin-top: 16px; } th, td { padding: 8px; } }
+  </style>
+</head>
+<body>
+  <h1>Kiểm tra lời giải mẫu — MầmCode</h1>
+  <p>Tự động chạy <code>solution</code> của từng bài học qua chính engine chấm bài sandbox (<code>iframe sandbox="allow-scripts"</code> + <code>postMessage</code>).</p>
+  <div class="toolbar" aria-label="Bộ lọc và điều khiển kiểm tra">
+    <div class="filters" role="group" aria-label="Lọc theo khóa hoặc kết quả">
+      <button type="button" data-filter="all">Tất cả</button>
+      <button type="button" data-filter="html">HTML</button>
+      <button type="button" data-filter="css">CSS</button>
+      <button type="button" data-filter="js">JS</button>
+      <button type="button" data-filter="fail">Chỉ bài FAIL</button>
+    </div>
+    <input id="search" type="search" aria-label="Lọc theo ID, chương hoặc tiêu đề" placeholder="Tìm ID bài, chapterId hoặc tiêu đề">
+    <button id="rerun" type="button">Chạy lại</button>
+    <p id="url-status" class="url-status" aria-live="polite"></p>
+  </div>
+  <div id="summary" class="summary" aria-live="polite">Đang chuẩn bị...</div>
+  <div class="results-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID bài</th>
+          <th>Khóa</th>
+          <th>Chương</th>
+          <th>Tiêu đề</th>
+          <th>Kết quả</th>
+          <th>Chi tiết</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <h2>Kiểm thử bộ kiểm tra thẻ đóng/mở (<code>html-closed-tag</code>)</h2>
+  <p id="tag-summary" class="muted" aria-live="polite"></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Ca thử</th>
+        <th>Kỳ vọng</th>
+        <th>Thực tế</th>
+        <th>Thông báo</th>
+      </tr>
+    </thead>
+    <tbody id="tag-rows"></tbody>
+  </table>
+
+  <!-- Core & Engine -->
+  <script src="../js/core/namespace.js"></script>
+  <script src="../js/engine/web-runner.js"></script>
+  <script src="../js/engine/grader.js"></script>
+
+  <!-- Nội dung khóa học -->
+  <script src="../content/html.js"></script>
+  <script src="../content/html/ch01-co-ban.js"></script>
+  <script src="../content/html/ch02-cau-truc.js"></script>
+  <script src="../content/html/ch03-lien-ket-anh-bang.js"></script>
+  <script src="../content/html/ch04-form.js"></script>
+  <script src="../content/html/ch05-semantic-a11y.js"></script>
+  <script src="../content/html/ch06-project-cv.js"></script>
+  <script src="../content/css.js"></script>
+  <script src="../content/css/ch01-selector-mau.js"></script>
+  <script src="../content/css/ch02-box-model.js"></script>
+  <script src="../content/css/ch03-display-pos.js"></script>
+  <script src="../content/css/ch04-flexbox.js"></script>
+  <script src="../content/css/ch05-grid-responsive.js"></script>
+  <script src="../content/css/ch06-project-landing.js"></script>
+  <script src="../content/js.js"></script>
+  <script src="../content/js/ch01-co-ban.js"></script>
+  <script src="../content/js/ch02-dieu-kien-lap.js"></script>
+  <script src="../content/js/ch03-ham.js"></script>
+  <script src="../content/js/ch04-mang-object-es6.js"></script>
+  <script src="../content/js/ch05-array-methods.js"></script>
+  <script src="../content/js/ch06-dom-events.js"></script>
+  <script src="../content/js/ch07-async-debug.js"></script>
+  <script src="../content/js/ch08-project-todo.js"></script>
+  <script src="../content/python.js"></script>
+  <script src="../content/career.js"></script>
+
+  <script>
+    (function () {
+      var MC = window.MamCode;  
+      var lessons = MC.getAllLessons().slice().sort(function (a, b) {
+        return a.id.localeCompare(b.id);
+      });
+      var rowsEl = document.getElementById('rows');
+      var summaryEl = document.getElementById('summary');
+      var searchEl = document.getElementById('search');
+      var tagRowsEl = document.getElementById('tag-rows');
+      var tagSummaryEl = document.getElementById('tag-summary');
+      var urlStatusEl = document.getElementById('url-status');
+      var params = new URLSearchParams(window.location.search);
+      var courseParam = params.get('course') || '';
+      var state = {
+        course: /^(html|css|js)$/.test(courseParam) ? courseParam : '',
+        chapter: params.get('chapter') || '',
+        only: params.get('only') || '',
+        failOnly: params.get('fail') === '1',
+        query: params.get('q') || ''
+      };
+      var resultsById = Object.create(null);
+      var runToken = 0;
+      var tagCases = [
+        { name: 'Đoạn văn một dòng', code: '<p>Xin chào bạn</p>', expectPass: true },
+        { name: 'Đoạn văn nhiều dòng', code: '<p>\nXin chào\nbạn\n</p>', expectPass: true },
+        { name: 'Thiếu </p>', code: '<p>Xin chào', expectPass: false },
+        { name: 'Thừa </p>', code: '<p>Xin chào</p></p>', expectPass: false, expectMsg: 'Bạn có thẻ </p> thừa' },
+        { name: '<P> viết hoa', code: '<P>Chữ hoa</P>', expectPass: true },
+        { name: 'Có thuộc tính class', code: '<p class="intro">Có class</p>', expectPass: true },
+        { name: 'Bỏ qua <p> trong comment', code: '<!-- Thêm thẻ <p> bên dưới -->\n<p>\nNội dung\n</p>', expectPass: true }
+      ];
+
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function courseOf(lesson) {
+        return lesson.courseId || String(lesson.id).split('-')[0];
+      }
+
+      function matchesState(lesson) {
+        var course = courseOf(lesson);
+        var needle = state.query.toLowerCase();
+        var haystack = (lesson.id + ' ' + (lesson.chapterId || '') + ' ' + (lesson.title || '')).toLowerCase();
+        return (!state.course || course === state.course) &&
+          (!state.chapter || lesson.chapterId === state.chapter) &&
+          (!state.only || lesson.id === state.only) &&
+          (!needle || haystack.indexOf(needle) !== -1);
+      }
+
+      function currentLessons() {
+        return lessons.filter(matchesState);
+      }
+
+      function syncUrl() {
+        var next = new URLSearchParams();
+        if (state.course) next.set('course', state.course);
+        if (state.chapter) next.set('chapter', state.chapter);
+        if (state.only) next.set('only', state.only);
+        if (state.failOnly) next.set('fail', '1');
+        if (state.query) next.set('q', state.query);
+        var query = next.toString();
+        var target = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+        try {
+          window.history.replaceState(null, '', target);
+          urlStatusEl.textContent = '';
+        } catch (err) {
+          urlStatusEl.textContent = 'Không thể lưu bộ lọc vào URL tại vị trí hiện tại; bộ lọc vẫn hoạt động trong trang này.';
+        }
+      }
+
+      function updateFilterButtons() {
+        var buttons = document.querySelectorAll('[data-filter]');
+        Array.prototype.forEach.call(buttons, function (button) {
+          var filter = button.getAttribute('data-filter');
+          var active = filter === 'fail'
+            ? state.failOnly
+            : filter === 'all'
+              ? !state.course && !state.failOnly
+              : state.course === filter && !state.failOnly;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function setControlsRunning(running) {
+        document.querySelectorAll('[data-filter]').forEach(function (button) {
+          button.disabled = running;
+        });
+        searchEl.disabled = running;
+        document.getElementById('rerun').disabled = running;
+      }
+
+      function renderRows() {
+        var visibleLessons = currentLessons();
+        var html = '';
+        var shown = 0;
+        visibleLessons.forEach(function (lesson) {
+          var result = resultsById[lesson.id];
+          if (state.failOnly && result && result.passed) return;
+          shown += 1;
+          var status = !result ? 'Đang chờ' : (result.passed ? 'PASS' : 'FAIL');
+          var detail = '';
+          if (result && result.passed) {
+            var tests = (result.response && result.response.results) || [];
+            detail = tests.length + '/' + tests.length + ' test đạt';
+          } else if (result) {
+            detail = ((result.response && result.response.results) || []).filter(function (test) {
+              return !test.passed;
+            }).map(function (test) {
+              var extra = test.detail
+                ? '<div class="err-detail">' + esc(test.detail) + '</div>'
+                : '';
+              return '<div class="err">✖ ' + esc(test.label) + ': ' +
+                esc(test.errorMessage) + extra + '</div>';
+            }).join('') || '<div class="err">Không có chi tiết test; kiểm tra lỗi chạy bài.</div>';
+          } else {
+            detail = 'Chưa chạy trong lượt này';
+          }
+          html += '<tr>' +
+            '<td><code>' + esc(lesson.id) + '</code></td>' +
+            '<td>' + esc(String(courseOf(lesson)).toUpperCase()) + '</td>' +
+            '<td>' + esc(lesson.chapterId || '') + '</td>' +
+            '<td>' + esc(lesson.title) + '</td>' +
+            '<td class="' + (!result ? 'muted' : (result.passed ? 'pass' : 'bad')) + '">' + status + '</td>' +
+            '<td>' + detail + '</td>' +
+            '</tr>';
+        });
+        rowsEl.innerHTML = html || '<tr><td colspan="6" class="muted">Không có bài khớp bộ lọc hiện tại.</td></tr>';
+        if (state.failOnly && shown === 0 && visibleLessons.length) {
+          rowsEl.innerHTML = '<tr><td colspan="6" class="muted">Chưa có bài FAIL trong kết quả hiện tại.</td></tr>';
+        }
+      }
+
+      function runPool(items, concurrency, worker, onSettled) {
+        var cursor = 0;
+        var values = new Array(items.length);
+        function next() {
+          if (cursor >= items.length) return Promise.resolve();
+          var index = cursor;
+          cursor += 1;
+          return Promise.resolve().then(function () {
+            return worker(items[index]);
+          }).then(function (value) {
+            values[index] = value;
+            if (onSettled) onSettled(value, index);
+            return next();
+          });
+        }
+        var runners = [];
+        var workerCount = Math.min(concurrency, items.length);
+        for (var i = 0; i < workerCount; i += 1) runners.push(next());
+        return Promise.all(runners).then(function () { return values; });
+      }
+
+      function gradeLesson(lesson) {
+        return Promise.resolve().then(function () {
+          return MC.grader.grade(lesson, lesson.solution || '');
+        }).then(function (response) {
+          return { lesson: lesson, response: response, passed: Boolean(response && response.passed) };
+        }, function (err) {
+          var message = err && err.message ? err.message : String(err);
+          return {
+            lesson: lesson,
+            passed: false,
+            response: { passed: false, results: [{ passed: false, label: 'Lỗi chạy bài', errorMessage: 'Không thể chấm lời giải: ' + message }] }
+          };
+        });
+      }
+
+      function shouldRunTagCases(scopedLessons) {
+        if (state.course && state.course !== 'html') return false;
+        if (state.failOnly && state.course !== 'html') return false;
+        if (state.only && state.only.indexOf('html-') !== 0) return false;
+        if (state.chapter && state.chapter.indexOf('html-ch') !== 0) return false;
+        return scopedLessons.some(function (lesson) { return courseOf(lesson) === 'html'; });
+      }
+
+      function runTagTests(token, scopedLessons) {
+        tagRowsEl.innerHTML = '';
+        if (!shouldRunTagCases(scopedLessons)) {
+          tagSummaryEl.textContent = 'Đã bỏ qua 7 ca thử thẻ ngoài chế độ Tất cả hoặc HTML.';
+          return Promise.resolve({ total: 0, passed: 0 });
+        }
+        tagSummaryEl.textContent = 'Đang chạy 7 ca thử thẻ...';
+        var completedTags = 0;
+        return runPool(tagCases, 4, function (testCase, index) {
+          var fakeLesson = {
+            type: 'html',
+            tests: [{
+              id: 'tc-' + index,
+              label: testCase.name,
+              type: 'html-closed-tag',
+              tag: 'p',
+              errorMessage: 'Bạn chưa đóng thẻ </p>.'
+            }]
+          };
+          return Promise.resolve().then(function () {
+            return MC.grader.grade(fakeLesson, testCase.code);
+          }).then(function (response) {
+            var item = (response.results && response.results[0]) || { passed: false, errorMessage: 'Không có kết quả test.' };
+            var messageOk = !testCase.expectMsg || item.errorMessage === testCase.expectMsg;
+            return {
+              testCase: testCase,
+              item: item,
+              passed: item.passed === testCase.expectPass && messageOk
+            };
+          }, function (err) {
+            return {
+              testCase: testCase,
+              item: { passed: false, errorMessage: 'Không thể chạy ca thử: ' + (err.message || String(err)) },
+              passed: false
+            };
+          });
+        }, function (result, index) {
+          if (token !== runToken) return;
+          completedTags += 1;
+          tagSummaryEl.textContent = 'Đang chạy ca thử thẻ: ' + completedTags + '/' + tagCases.length + '...';
+        }).then(function (results) {
+          var passed = results.filter(function (result) { return result.passed; }).length;
+          results.forEach(function (result) {
+            var item = result.item;
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td>' + esc(result.testCase.name) + '</td>' +
+              '<td>' + (result.testCase.expectPass ? 'PASS' : 'FAIL') + '</td>' +
+              '<td class="' + (result.passed ? 'pass' : 'bad') + '">' +
+              (result.passed ? 'ĐÚNG' : 'SAI') + ' (' + (item.passed ? 'PASS' : 'FAIL') + ')</td>' +
+              '<td>' + esc(item.errorMessage || 'Hợp lệ') + '</td>';
+            tagRowsEl.appendChild(tr);
+          });
+          tagSummaryEl.textContent = 'Ca thử thẻ: ' + passed + '/' + tagCases.length + ' đạt.';
+          return { total: tagCases.length, passed: passed };
+        });
+      }
+
+      function runSuite() {
+        runToken += 1;
+        var token = runToken;
+        var scopedLessons = currentLessons();
+        resultsById = Object.create(null);
+        var startedAt = Date.now();
+        var completed = 0;
+        rowsEl.innerHTML = '';
+        tagRowsEl.innerHTML = '';
+        tagSummaryEl.textContent = 'Đang đợi hoàn tất kiểm tra bài học...';
+        setControlsRunning(true);
+        updateFilterButtons();
+        syncUrl();
+        renderRows();
+        summaryEl.className = 'summary';
+        summaryEl.textContent = 'Đang chạy: Đã chạy 0/' + scopedLessons.length + ' bài...';
+
+        return runPool(scopedLessons, 4, gradeLesson, function (result) {
+          if (token !== runToken) return;
+          resultsById[result.lesson.id] = result;
+          completed += 1;
+          renderRows();
+          summaryEl.textContent = 'Đang chạy: Đã chạy ' + completed + '/' + scopedLessons.length +
+            ' bài... ' + (Date.now() - startedAt) + ' ms';
+        }).then(function () {
+          if (token !== runToken) return;
+          var passed = scopedLessons.filter(function (lesson) {
+            return resultsById[lesson.id] && resultsById[lesson.id].passed;
+          }).length;
+          var failed = scopedLessons.length - passed;
+          return runTagTests(token, scopedLessons).then(function (tagResult) {
+            if (token !== runToken) return;
+            var tagFailed = tagResult.total - tagResult.passed;
+            var totalFailed = failed + tagFailed;
+            var elapsed = Date.now() - startedAt;
+            summaryEl.className = 'summary ' + (totalFailed === 0 ? 'ok' : 'fail');
+            summaryEl.textContent = 'Hoàn tất: ' + passed + '/' + scopedLessons.length +
+              ' bài đạt (PASS), ' + failed + ' bài lỗi, ' +
+              (tagResult.total ? tagResult.passed + '/' + tagResult.total + ' ca thử thẻ đạt, ' : '') +
+              totalFailed + ' lỗi. Thời gian: ' + elapsed + ' ms (' + (elapsed / 1000).toFixed(2) + ' giây).';
+            window.__MAMCODE_VERIFY__ = {
+              total: scopedLessons.length,
+              passed: passed,
+              failed: failed,
+              tagTotal: tagResult.total,
+              tagPassed: tagResult.passed,
+              durationMs: elapsed,
+              concurrency: 4
+            };
+          });
+        }).then(function () {
+          if (token === runToken) setControlsRunning(false);
+        }, function (err) {
+          if (token !== runToken) return;
+          setControlsRunning(false);
+          summaryEl.className = 'summary fail';
+          summaryEl.textContent = 'Lỗi khi chạy bộ kiểm tra: ' + (err && err.message ? err.message : String(err));
+        });
+      }
+
+      document.querySelectorAll('[data-filter]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var filter = button.getAttribute('data-filter');
+          if (filter === 'all') {
+            state.course = '';
+            state.failOnly = false;
+            state.chapter = '';
+            state.only = '';
+          } else if (filter === 'fail') {
+            state.course = '';
+            state.failOnly = true;
+          } else {
+            state.course = filter;
+            state.failOnly = false;
+            if (state.chapter && state.chapter.indexOf(filter + '-ch') !== 0) state.chapter = '';
+            if (state.only && state.only.indexOf(filter + '-') !== 0) state.only = '';
+          }
+          runSuite();
+        });
+      });
+
+      searchEl.value = state.query;
+      searchEl.addEventListener('input', function () {
+        state.query = searchEl.value.trim();
+        syncUrl();
+        renderRows();
+      });
+      document.getElementById('rerun').addEventListener('click', runSuite);
+      updateFilterButtons();
+      runSuite();
+    })();
+  </script>
+</body>
+</html>

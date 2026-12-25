@@ -1,0 +1,138 @@
+/* Bố cục chung: header, vùng nội dung chính, footer */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  text-decoration: none;
+}
+
+.brand-link span {
+  color: var(--brand-500);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.main-nav a {
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+
+.main-nav a:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.main-nav a.is-active {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+[data-theme="dark"] .main-nav a.is-active {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--brand-400);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Ẩn footer chung khi đang ở màn hình học 3 cột */
+body.mode-lesson .site-footer {
+  display: none;
+}
+
+body.mode-lesson .site-header {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand-link {
+    font-size: 16px;
+  }
+
+  .main-nav a {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  .main-nav .nav-label-hide-sm {
+    display: none;
+  }
+
+  .container {
+    padding: 20px 14px 40px;
+  }
+}

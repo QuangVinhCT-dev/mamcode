@@ -1,0 +1,53 @@
+/* Tinh chỉnh CodeMirror 5 khớp với giao diện Sáng / Tối của MầmCode */
+.editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-wrap .CodeMirror {
+  flex: 1;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.editor-wrap .CodeMirror-gutters {
+  background: var(--surface-alt);
+  border-right: 1px solid var(--border);
+}
+
+.editor-wrap .CodeMirror-linenumber {
+  color: var(--text-muted);
+}
+
+/* Fallback textarea nếu CDN CodeMirror không tải được */
+.editor-fallback {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border: none;
+  resize: none;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+[data-theme="dark"] .editor-wrap .CodeMirror {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .editor-wrap .CodeMirror-gutters {
+  background: #111827;
+  border-right-color: #1e293b;
+}

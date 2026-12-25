@@ -1,0 +1,52 @@
+/* Khởi động ứng dụng MầmCode */
+(function () {
+  const MC = window.MamCode;
+
+  MC.renderCurrentRoute = function () {
+    const route = MC.router.parse();
+    const main = document.getElementById('app-main');
+    if (!main) return;
+
+    const isLesson = route.name === 'lesson';
+    document.body.classList.toggle('mode-lesson', isLesson);
+
+    if (!isLesson && MC.editor && typeof MC.editor.destroy === 'function') {
+      MC.editor.destroy();
+    }
+
+    document.querySelectorAll('.main-nav a').forEach(function (a) {
+      const target = a.getAttribute('data-nav');
+      a.classList.toggle('is-active', target === route.name);
+    });
+
+    if (route.name === 'courses') {
+      MC.views.courses(main, route.params);
+    } else if (route.name === 'lesson') {
+      MC.views.lesson(main, route.params);
+    } else if (route.name === 'glossary') {
+      MC.views.glossary(main, route.params);
+    } else if (route.name === 'progress') {
+      MC.views.progress(main, route.params);
+    } else {
+      MC.views.home(main, route.params);
+    }
+
+    MC.theme.apply(MC.theme.current);
+    window.scrollTo(0, 0);
+  };
+
+  /* Gắn sự kiện đổi Sáng/Tối toàn cục (dùng delegation cho cả header chung lẫn màn hình học) */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-action="toggle-theme"]')) {
+      MC.theme.toggle();
+    }
+  });
+
+  window.addEventListener('hashchange', MC.renderCurrentRoute);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', MC.renderCurrentRoute);
+  } else {
+    MC.renderCurrentRoute();
+  }
+})();
