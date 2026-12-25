@@ -39,6 +39,7 @@
       <button type="button" data-filter="html">HTML</button>
       <button type="button" data-filter="css">CSS</button>
       <button type="button" data-filter="js">JS</button>
+      <button type="button" data-filter="python">Python</button>
       <button type="button" data-filter="fail">Chỉ bài FAIL</button>
     </div>
     <input id="search" type="search" aria-label="Lọc theo ID, chương hoặc tiêu đề" placeholder="Tìm ID bài, chapterId hoặc tiêu đề">
@@ -79,6 +80,7 @@
   <!-- Core & Engine -->
   <script src="../js/core/namespace.js"></script>
   <script src="../js/engine/web-runner.js"></script>
+  <script src="../js/engine/python-runner.js"></script>
   <script src="../js/engine/grader.js"></script>
 
   <!-- Nội dung khóa học -->
@@ -106,6 +108,9 @@
   <script src="../content/js/ch07-async-debug.js"></script>
   <script src="../content/js/ch08-project-todo.js"></script>
   <script src="../content/python.js"></script>
+  <script src="../content/python/ch01-co-ban.js"></script>
+  <script src="../content/python/ch02-dieu-kien-lap.js"></script>
+  <script src="../content/python/ch03-cau-truc-dl.js"></script>
   <script src="../content/career.js"></script>
 
   <script>
@@ -123,7 +128,7 @@
       var params = new URLSearchParams(window.location.search);
       var courseParam = params.get('course') || '';
       var state = {
-        course: /^(html|css|js)$/.test(courseParam) ? courseParam : '',
+        course: /^(html|css|js|python)$/.test(courseParam) ? courseParam : '',
         chapter: params.get('chapter') || '',
         only: params.get('only') || '',
         failOnly: params.get('fail') === '1',
@@ -363,7 +368,8 @@
         summaryEl.className = 'summary';
         summaryEl.textContent = 'Đang chạy: Đã chạy 0/' + scopedLessons.length + ' bài...';
 
-        return runPool(scopedLessons, 4, gradeLesson, function (result) {
+        var concurrency = !state.course || state.course === 'python' ? 1 : 4;
+        return runPool(scopedLessons, concurrency, gradeLesson, function (result) {
           if (token !== runToken) return;
           resultsById[result.lesson.id] = result;
           completed += 1;
@@ -393,7 +399,7 @@
               tagTotal: tagResult.total,
               tagPassed: tagResult.passed,
               durationMs: elapsed,
-              concurrency: 4
+              concurrency: concurrency
             };
           });
         }).then(function () {

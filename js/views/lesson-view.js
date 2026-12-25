@@ -216,31 +216,41 @@
       let hasLogs = false;
 
       clearConsole();
-      if (previewStatus) previewStatus.textContent = 'Đang chạy...';
+      if (previewStatus) {
+        previewStatus.textContent = lesson.type === 'python' && MC.pythonRunner && !MC.pythonRunner.isReady()
+          ? 'Đang tải Pyodide lần đầu...'
+          : 'Đang chạy...';
+      }
 
       // Đợi 1 khung hình để tab Kết quả bỏ display:none hoàn toàn trước khi render iframe
       requestAnimationFrame(function () {
-        MC.webRunner.runPreview(
-          iframe,
-          lesson,
-          code,
-          function (entry) {
-            hasLogs = true;
-            appendConsole(entry);
-          },
-          function (info) {
-            if (previewStatus) previewStatus.textContent = 'Đã chạy lúc ' + timeStr;
-            if (!hasLogs) {
-              const note = document.createElement('div');
-              note.className = 'console-line';
-              note.style.color = '#94a3b8';
-              note.textContent = info && info.hasVisibleContent
+        var onConsole = function (entry) {
+          hasLogs = true;
+          appendConsole(entry);
+        };
+        var onReady = function (info) {
+          if (info && info.error) {
+            if (previewStatus) previewStatus.textContent = 'Lỗi khi chạy';
+            return;
+          }
+          if (previewStatus) previewStatus.textContent = 'Đã chạy lúc ' + timeStr;
+          if (!hasLogs) {
+            const note = document.createElement('div');
+            note.className = 'console-line';
+            note.style.color = '#94a3b8';
+            note.textContent = lesson.type === 'python'
+              ? '✓ Đã chạy lúc ' + timeStr + ' (không có stdout hoặc stderr).'
+              : info && info.hasVisibleContent
                 ? '✓ Đã chạy lúc ' + timeStr + ' (không có lỗi hay console.log).'
                 : '✓ Đã chạy lúc ' + timeStr + ' (trang hiện chưa có nội dung hiển thị — hãy gõ thêm chữ vào bên trong thẻ HTML).';
-              consoleBody.appendChild(note);
-            }
+            consoleBody.appendChild(note);
           }
-        );
+        };
+        if (lesson.type === 'python' && MC.pythonRunner) {
+          MC.pythonRunner.runPreview(iframe, lesson, code, onConsole, onReady);
+        } else {
+          MC.webRunner.runPreview(iframe, lesson, code, onConsole, onReady);
+        }
       });
     }
 
@@ -296,7 +306,9 @@
     async function submitCode() {
       const code = MC.editor.getValue();
       runCode(false);
-      gradeBox.innerHTML = '<div class="grade-result">Đang chấm bài trong sandbox...</div>';
+      gradeBox.innerHTML = '<div class="grade-result">' +
+        (lesson.type === 'python' ? 'Đang chấm bài bằng Pyodide...' : 'Đang chấm bài trong sandbox...') +
+        '</div>';
       const res = await MC.grader.grade(lesson, code);
       renderGrade(res);
     }

@@ -6,18 +6,19 @@ Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy tron
 
 | Khóa | Bài đã hoàn tất | Kết quả kiểm tra lời giải |
 |---|---:|---:|
-| HTML | 36 | 36/36 PASS |
-| CSS | 26 | 26/26 PASS |
-| JavaScript | 36 | 36/36 PASS |
+| HTML | 36 | 36/36 PASS trên GitHub Pages |
+| CSS | 26 | 26/26 PASS trên GitHub Pages |
+| JavaScript | 36 | 36/36 PASS trên GitHub Pages |
+| Python | 16 (`py-01` → `py-16`) | Batch 1 — chờ xác nhận |
 | **Đã biên soạn (3 khóa)** | **98** | **98/98 PASS** |
 
-Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp đều thuộc V1. HTML/CSS/JavaScript hiện có 98 bài đã biên soạn và xác nhận PASS; Python và Công cụ nghề nghiệp vẫn đang được xây dựng, hiện chưa có bài và hiển thị nhãn **“Sắp ra mắt”**. Chỉ phát hành **v1.0.0** khi hoàn thiện đủ cả năm khóa.
+Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp đều thuộc V1. HTML/CSS/JavaScript có tổng 98 bài đã PASS trên GitHub Pages; Python Batch 1 gồm 16 bài đang chờ xác nhận, tiếp theo là Batch 2. Công cụ nghề nghiệp vẫn hiển thị nhãn **“Sắp ra mắt”**. Chỉ phát hành **v1.0.0** khi hoàn thiện đủ cả năm khóa.
 
 ## Chạy và kiểm tra
 
-- Mở `index.html` trực tiếp, hoặc chạy máy chủ tĩnh, ví dụ `python -m http.server 4173`, rồi mở `http://localhost:4173/index.html`.
+- Có thể mở `index.html` trực tiếp cho HTML/CSS/JavaScript; để chạy Python, dùng máy chủ tĩnh, ví dụ `python -m http.server 4173`, rồi mở `http://localhost:4173/index.html`. Python cũng chạy trên GitHub Pages.
 - Mở `tests/verify-solutions.html` để chạy toàn bộ lời giải mẫu.
-- Chạy riêng từng khóa bằng `tests/verify-solutions.html?course=html`, `?course=css` hoặc `?course=js`.
+- Chạy riêng khóa bằng `tests/verify-solutions.html?course=html`, `?course=css`, `?course=js` hoặc `?course=python`. Python Batch 1 kiểm tra 16 bài tuần tự vì dùng chung Worker; bộ lọc HTML/CSS/JS không khởi tạo Pyodide.
 - Hướng dẫn loại test và schema bài học nằm tại [`docs/grader-types.md`](docs/grader-types.md).
 
 ## Cấu trúc hiện tại
@@ -54,6 +55,10 @@ content/
     ch07-async-debug.js
     ch08-project-todo.js
   python.js
+  python/
+    ch01-co-ban.js
+    ch02-dieu-kien-lap.js
+    ch03-cau-truc-dl.js
   career.js
 css/
   base.css
@@ -67,7 +72,7 @@ docs/
 js/
   app.js
   core/       # namespace, router, storage, theme, utils
-  engine/     # editor, error-translator, grader, web-runner
+  engine/     # editor, error-translator, grader, web-runner, python-runner, python-worker
   views/      # home, courses, lesson, lesson-sidebar, glossary, progress
   glossary.js
 tests/
@@ -87,8 +92,9 @@ Mỗi file chương hiện chứa các bài của một chương; giữ file m�
 - Chỉ dùng `localStorage` shim trong sandbox khi truy cập `localStorage` gốc ném `SecurityError`; shim lưu trong bộ nhớ cho mỗi lượt chạy.
 - `js-check` có thể trả Promise; engine phải chờ kết quả bất đồng bộ của test và toàn bộ lượt chấm.
 - Bài CSS cần khai báo `extraFiles.html`. Bài JS dùng `extraFiles.html` và/hoặc `extraFiles.css` để cung cấp trang thử.
+- Bài Python chạy trong Web Worker bằng Pyodide 0.27.7; mỗi lượt chạy có namespace mới, dùng filesystem ảo trong bộ nhớ và dừng sau 5 giây.
 - Dùng Single Runner theo khóa qua `tests/verify-solutions.html?course=...`; trước khi chốt nội dung, xác nhận PASS trong trang kiểm tra.
 
 ## Định hướng phiên bản
 
-Tiếp theo là hoàn thiện Python và Công cụ nghề nghiệp trong V1. Bản V2 dành cho các nâng cấp lớn sau này, chẳng hạn thêm ngôn ngữ lập trình mới và đại tu UI/UX.
+Tiếp theo là xác nhận Python Batch 1 (`py-01` → `py-16`), rồi phát triển Python Batch 2 và Công cụ nghề nghiệp trong V1. Bản V2 dành cho các nâng cấp lớn sau này, chẳng hạn thêm ngôn ngữ lập trình mới và đại tu UI/UX.

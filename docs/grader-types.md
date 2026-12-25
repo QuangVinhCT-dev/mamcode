@@ -1,4 +1,4 @@
-# Các loại test được web-runner hỗ trợ
+# Các loại test được engine hỗ trợ
 
 Mỗi test có `id`, `label`, `type` và nên có `errorMessage` tiếng Việt cụ thể.
 `selector` là CSS selector dùng với `document.querySelector(All)`.
@@ -14,6 +14,22 @@ Mỗi test có `id`, `label`, `type` và nên có `errorMessage` tiếng Việt 
 | `css-prop` | `selector`, `prop` | `expected`; so sánh substring không phân biệt hoa/thường với giá trị `getComputedStyle`. Chỉ kiểm tra phần tử khớp đầu tiên; màu thường trả về dạng `rgb(...)`. |
 | `console-includes` | `text` | Tìm chuỗi không phân biệt hoa/thường trong log `log`, `warn`, `error` hoặc `info`. |
 | `js-check` | `code` | Mã test nhận `document`, `window`, `logs`, `code`; giá trị trả về được đổi thành boolean. Có thể trả Promise. |
+| `py-stdout-includes` | `text` | Tìm chuỗi trong stdout của chương trình; mặc định không phân biệt hoa/thường, đặt `caseSensitive: true` để phân biệt. |
+| `py-check` | `code` | Thân hàm Python nhận `stdout`, `stderr`, `ns` (namespace của người học) và `code` (mã nguồn người học); phải `return` giá trị đúng/sai. Lỗi trong test được bắt và xem là không đạt. |
+| `py-code-includes` | `text` hoặc `pattern` | Kiểm tra mã nguồn người học có chứa chuỗi `text` hoặc khớp regex JavaScript `pattern`. Nên dùng mẫu ngắn, rõ nghĩa thay vì gán cứng toàn bộ đáp án. |
+
+## Lưu ý cho nội dung Python
+
+- Pyodide 0.27.7 được tải từ CDN jsDelivr trong Web Worker. Mở trang qua HTTP(S); khi dùng `file://`, engine báo cách chạy bằng Live Server, `npx serve .` hoặc GitHub Pages.
+- Mỗi lượt chạy có namespace Python mới. Pyodide dùng filesystem ảo MEMFS trong bộ nhớ; có thể dùng `open()` nhưng dữ liệu file không được ghi lên máy người học.
+- Timeout thực thi là 5 giây; khi quá hạn, Worker bị hủy để dừng vòng lặp và được tạo lại ở lượt kế tiếp.
+- `py-check.code` là thân hàm, ví dụ: `return ns.get("tong") == 15 and "15" in stdout`.
+- `py-code-includes` chấp nhận một trong hai dạng:
+
+```js
+{ type: 'py-code-includes', text: 'print(' }
+{ type: 'py-code-includes', pattern: '\\bprint\\s*\\(' }
+```
 
 ## Lưu ý cho nội dung CSS
 
