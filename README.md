@@ -9,16 +9,17 @@ Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy tron
 | HTML | 36 | 36/36 PASS trên GitHub Pages |
 | CSS | 26 | 26/26 PASS trên GitHub Pages |
 | JavaScript | 36 | 36/36 PASS trên GitHub Pages |
-| Python | 30 (`py-01` → `py-30`) | Batch 1: 16/16 PASS; Batch 2: 14 bài mới — chờ xác nhận |
-| **Đã biên soạn (3 khóa)** | **98** | **98/98 PASS** |
+| Python | 30 (`py-01` → `py-30`) | 30/30 PASS |
+| Công cụ nghề nghiệp | 10 (`career-01` → `career-10`) | Chương 1–2 — chờ xác nhận |
+| **Đã PASS (4 khóa)** | **128** | **128/128 PASS** |
 
-Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp đều thuộc V1. HTML 36/36, CSS 26/26 và JavaScript 36/36 đã PASS; Python Batch 1 (`py-01` → `py-16`) đã PASS 16/16. Python Batch 2 thêm 14 bài (`py-17` → `py-30`), chờ xác nhận 30/30 trên Single Runner. Công cụ nghề nghiệp vẫn hiển thị nhãn **“Sắp ra mắt”**. Chỉ phát hành **v1.0.0** khi hoàn thiện đủ cả năm khóa.
+Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp đều thuộc V1. HTML 36/36, CSS 26/26, JavaScript 36/36 và Python 30/30 đã PASS (128/128). Khóa Công cụ nghề nghiệp hiện có 10 bài Chương 1–2, chờ xác nhận trên Single Runner. Bước cuối là Giai đoạn F3.2: 40 câu phỏng vấn Junior. Chỉ phát hành **v1.0.0** khi hoàn thiện đủ cả năm khóa.
 
 ## Chạy và kiểm tra
 
 - Có thể mở `index.html` trực tiếp cho HTML/CSS/JavaScript; để chạy Python, dùng máy chủ tĩnh, ví dụ `python -m http.server 4173`, rồi mở `http://localhost:4173/index.html`. Python cũng chạy trên GitHub Pages.
 - Mở `tests/verify-solutions.html` để chạy toàn bộ lời giải mẫu.
-- Chạy riêng khóa bằng `tests/verify-solutions.html?course=html`, `?course=css`, `?course=js` hoặc `?course=python`. Python có 30 bài và kiểm tra tuần tự vì dùng chung Worker; bộ lọc HTML/CSS/JS không khởi tạo Pyodide.
+- Chạy riêng khóa bằng `tests/verify-solutions.html?course=html`, `?course=css`, `?course=js`, `?course=python` hoặc `?course=career`. Python có 30 bài và kiểm tra tuần tự vì dùng chung Worker; các bộ lọc HTML/CSS/JS/Công cụ không khởi tạo Pyodide.
 - Hướng dẫn loại test và schema bài học nằm tại [`docs/grader-types.md`](docs/grader-types.md).
 
 ## Cấu trúc hiện tại
@@ -65,6 +66,9 @@ content/
     ch07-nang-cao-test.js
     ch08-project-cli.js
   career.js
+  career/
+    ch01-git-terminal.js
+    ch02-tai-lieu-cv.js
 css/
   base.css
   editor-theme.css
@@ -77,7 +81,7 @@ docs/
 js/
   app.js
   core/       # namespace, router, storage, theme, utils
-  engine/     # editor, error-translator, grader, web-runner, python-runner, python-worker
+  engine/     # cli-simulator, editor, error-translator, grader, web-runner, python-runner, python-worker
   views/      # home, courses, lesson, lesson-sidebar, glossary, progress
   glossary.js
 tests/
@@ -102,4 +106,4 @@ Mỗi file chương hiện chứa các bài của một chương; giữ file m�
 
 ## Định hướng phiên bản
 
-Python Batch 1 (`py-01` → `py-16`) đã PASS 16/16. Python Batch 2 (`py-17` → `py-30`) đã được biên soạn và chờ xác nhận 30/30 trên Single Runner. Bước tiếp theo là Giai đoạn F3: Khóa Công cụ nghề nghiệp. Bản V2 dành cho các nâng cấp lớn sau này, chẳng hạn thêm ngôn ngữ lập trình mới và đại tu UI/UX.
+HTML, CSS, JavaScript và Python đã PASS tổng cộng 128/128 bài. Giai đoạn F3.1 đã biên soạn 10 bài Công cụ nghề nghiệp thuộc Chương 1–2, chờ xác nhận trên Single Runner. Bước cuối cùng là Giai đoạn F3.2: 40 câu phỏng vấn Junior. Bản V2 dành cho các nâng cấp lớn sau này, chẳng hạn thêm ngôn ngữ lập trình mới và đại tu UI/UX.

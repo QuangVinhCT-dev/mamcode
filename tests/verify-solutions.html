@@ -40,6 +40,7 @@
       <button type="button" data-filter="css">CSS</button>
       <button type="button" data-filter="js">JS</button>
       <button type="button" data-filter="python">Python</button>
+      <button type="button" data-filter="career">Công cụ</button>
       <button type="button" data-filter="fail">Chỉ bài FAIL</button>
     </div>
     <input id="search" type="search" aria-label="Lọc theo ID, chương hoặc tiêu đề" placeholder="Tìm ID bài, chapterId hoặc tiêu đề">
@@ -81,6 +82,7 @@
   <script src="../js/core/namespace.js"></script>
   <script src="../js/engine/web-runner.js"></script>
   <script src="../js/engine/python-runner.js"></script>
+  <script src="../js/engine/cli-simulator.js"></script>
   <script src="../js/engine/grader.js"></script>
 
   <!-- Nội dung khóa học -->
@@ -117,6 +119,8 @@
   <script src="../content/python/ch07-nang-cao-test.js"></script>
   <script src="../content/python/ch08-project-cli.js"></script>
   <script src="../content/career.js"></script>
+  <script src="../content/career/ch01-git-terminal.js"></script>
+  <script src="../content/career/ch02-tai-lieu-cv.js"></script>
 
   <script>
     (function () {
@@ -133,7 +137,7 @@
       var params = new URLSearchParams(window.location.search);
       var courseParam = params.get('course') || '';
       var state = {
-        course: /^(html|css|js|python)$/.test(courseParam) ? courseParam : '',
+        course: /^(html|css|js|python|career)$/.test(courseParam) ? courseParam : '',
         chapter: params.get('chapter') || '',
         only: params.get('only') || '',
         failOnly: params.get('fail') === '1',

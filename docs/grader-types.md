@@ -17,6 +17,15 @@ Mỗi test có `id`, `label`, `type` và nên có `errorMessage` tiếng Việt 
 | `py-stdout-includes` | `text` | Tìm chuỗi trong stdout của chương trình; mặc định không phân biệt hoa/thường, đặt `caseSensitive: true` để phân biệt. |
 | `py-check` | `code` | Thân hàm Python nhận `stdout`, `stderr`, `ns` (namespace của người học) và `code` (mã nguồn người học); phải `return` giá trị đúng/sai. Lỗi trong test được bắt và xem là không đạt. |
 | `py-code-includes` | `text` hoặc `pattern` | Kiểm tra mã nguồn người học có chứa chuỗi `text` hoặc khớp regex JavaScript `pattern`. Nên dùng mẫu ngắn, rõ nghĩa thay vì gán cứng toàn bộ đáp án. |
+| `cli-history-includes` | `command` hoặc `pattern` | Với bài `type: 'cli'`, kiểm tra lịch sử lệnh người học đã nhập; có thể đặt `errorMessage`. |
+| `cli-state-check` | Ít nhất một trường trạng thái | Với bài `type: 'cli'`, kiểm tra trạng thái cuối qua `cwdEndsWith`, `filesExist`, `dirsExist`, `gitInitialized`, `hasStagedFile`, `minCommits`, `currentBranch`, `hasRemote`, `pushed` hoặc `pulled`. |
+
+## Bài Terminal và trắc nghiệm nghề nghiệp
+
+- Bài `type: 'cli'` được chạy bởi `window.MamCode.cliSimulator`. `createSession(initialState)` tạo filesystem/Git giả lập trong bộ nhớ; `runCommand(session, rawCommand)` không gọi shell hoặc mạng thật và trả `{ output, error, state }`. `grade(lesson, code)` chạy từng dòng trên phiên sạch bắt đầu từ `lesson.initialState`.
+- `cli-history-includes` dùng `command` để khớp một lệnh đã nhập chính xác hoặc `pattern` để khớp regex JavaScript với lịch sử lệnh. `cli-state-check` chỉ xét các trường được khai báo; đường dẫn tương đối được tính từ thư mục hiện tại cuối phiên.
+- Bài `type: 'quiz'` khai báo `questions: [{ id, prompt, options: [{ key, text }], answer, explanation }]`. `MC.grader.grade(lesson, code)` nhận `code` là chuỗi JSON map ID câu hỏi sang khóa đáp án, ví dụ `{"q1":"b","q2":"a"}`; kết quả có một phần tử pass/fail và giải thích tiếng Việt cho mỗi câu. Cách này tương thích với `solution` JSON trong trang kiểm tra lời giải.
+- CLI và quiz không chạy iframe, không gọi Python runner và không tải/khởi tạo Pyodide.
 
 ## Lưu ý cho nội dung Python
 

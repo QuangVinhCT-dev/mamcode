@@ -311,6 +311,128 @@
   margin-top: 2px;
 }
 
+.quiz-workspace {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 24px;
+}
+
+.quiz-question {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+
+.quiz-question legend {
+  max-width: 100%;
+  padding: 0 3px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.quiz-question__number {
+  display: block;
+  color: var(--brand-600);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .quiz-question__number {
+  color: var(--brand-400);
+}
+
+.quiz-question__options {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  border-color: var(--brand-400);
+}
+
+.quiz-option input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--brand-600);
+}
+
+.quiz-question.is-pass {
+  border-color: var(--success);
+}
+
+.quiz-question.is-fail {
+  border-color: var(--danger);
+}
+
+.quiz-feedback,
+.quiz-solutions {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.quiz-feedback__item {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.quiz-feedback__item.is-pass {
+  border-color: var(--success);
+}
+
+.quiz-feedback__item.is-fail {
+  border-color: var(--danger);
+}
+
+.quiz-feedback__item p,
+.quiz-solutions p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+}
+
+.lesson-pane--terminal-output .console-panel {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
+
+.lesson-pane--quiz .pane-header,
+.lesson-pane--cli .pane-header {
+  flex-wrap: wrap;
+}
+
+.lesson-pane--quiz .pane-header__actions,
+.lesson-pane--cli .pane-header__actions {
+  flex-wrap: wrap;
+}
+
 /* Thanh điều hướng dưới cùng */
 .lesson-footer {
   height: var(--lesson-footer-h);
