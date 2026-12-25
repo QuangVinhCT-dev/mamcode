@@ -6,7 +6,7 @@
 - CSS: **26/26 PASS trên GitHub Pages** (`css-01` → `css-26`).
 - JavaScript: **36/36 PASS trên GitHub Pages** (`js-01` → `js-36`).
 - Có **98/98 bài HTML/CSS/JavaScript PASS online**.
-- Python Batch 1: **16 bài** (`py-01` → `py-16`), đang chờ xác nhận trên Single Runner; tiếp theo là Python Batch 2. Công cụ nghề nghiệp đang được xây dựng và hiển thị **“Sắp ra mắt”**.
+- Python Batch 1: **16/16 PASS** (`py-01` → `py-16`). Python Batch 2 đã thêm **14 bài** (`py-17` → `py-30`), chờ xác nhận 30/30 trên Single Runner. Công cụ nghề nghiệp đang được xây dựng và hiển thị **“Sắp ra mắt”**.
 - Python dùng Pyodide 0.27.7 qua jsDelivr trong Web Worker; mỗi lượt chạy có namespace sạch, MEMFS trong bộ nhớ và timeout thực thi 5 giây.
 - Cấu trúc dữ liệu khóa học được nạp đồng bộ trong `index.html` và `tests/verify-solutions.html`.
 - Dự án đang ở mốc **v0.x**; chỉ lên **v1.0.0** khi hoàn thiện cả năm khóa. V2 sẽ dành cho nâng cấp lớn sau này như thêm ngôn ngữ mới và đại tu UI/UX.
@@ -14,7 +14,7 @@
 ## Cấu trúc cần biết
 
 - Bài học: `content/html/` (6 chương), `content/css/` (6 chương), `content/js/` (8 chương); chỉ mục khóa ở `content/html.js`, `content/css.js`, `content/js.js`.
-- Hai khóa V1 đang phát triển: `content/python.js` cùng ba chương trong `content/python/`, và `content/career.js`.
+- Hai khóa V1 đang phát triển: `content/python.js` cùng tám chương trong `content/python/`, và `content/career.js`.
 - Engine và giao diện: `js/core/`, `js/engine/`, `js/views/`, `js/glossary.js`, `js/app.js`.
 - Kiểm tra lời giải: `tests/verify-solutions.html`.
 - Tài liệu các loại test/schema: **`docs/grader-types.md`**.
@@ -33,12 +33,12 @@
 
 ## Checklist kiểm tra trình duyệt
 
-- Mở trang chủ và danh sách khóa: HTML/CSS/JS hiển thị số bài; Python nêu rõ Batch 1 có 16 bài đang chờ xác nhận; Nghề nghiệp vẫn sắp ra mắt.
+- Mở trang chủ và danh sách khóa: HTML/CSS/JS hiển thị số bài; Python có 30 bài, Batch 1 đã PASS và Batch 2 chờ xác nhận; Nghề nghiệp vẫn sắp ra mắt.
 - Mở Tiến độ khi dữ liệu sạch: khóa 0 bài (nếu có) hiển thị `0/0`, `0%`, không có `NaN` hay thanh tiến độ lỗi.
 - Mở bài cuối `html-36`, `css-26`, `js-36`: nút Sau bị vô hiệu hóa và tooltip báo đã đến bài cuối khóa.
 - Mở Từ điển, tìm thuật ngữ và lọc riêng HTML, CSS, JavaScript; các thuật ngữ từ cả ba khóa xuất hiện, không lặp trong cùng khóa.
-- Chạy từng Single Runner: HTML/CSS/JS lần lượt có 36/26/36 bài PASS; xác nhận Python Batch 1 có 16/16 bài PASS trước khi bắt đầu Batch 2.
+- Chạy từng Single Runner: HTML/CSS/JS lần lượt có 36/26/36 bài PASS; xác nhận Python có 30/30 bài PASS (Batch 1 đã đạt 16/16, Batch 2 đang chờ xác nhận).
 
 ## Bước tiếp theo
 
-Xác nhận Python Batch 1, sau đó phát triển Python Batch 2 và Công cụ nghề nghiệp trong V1; sau khi đủ năm khóa mới chốt **v1.0.0**. V2 sẽ tập trung vào các nâng cấp lớn tiếp theo. Không sửa nội dung 20 file chương đã PASS nếu không phát hiện lỗi cú pháp hoặc ID trùng nghiêm trọng.
+Python Batch 1 đã PASS 16/16; Batch 2 (`py-17` → `py-30`) đã thêm 14 bài và chờ xác nhận 30/30. Bước tiếp theo là **Giai đoạn F3: Khóa Công cụ nghề nghiệp**; sau khi đủ năm khóa mới chốt **v1.0.0**. V2 sẽ tập trung vào các nâng cấp lớn tiếp theo. Không sửa nội dung 20 file chương HTML/CSS/JS đã PASS nếu không phát hiện lỗi cú pháp hoặc ID trùng nghiêm trọng.
