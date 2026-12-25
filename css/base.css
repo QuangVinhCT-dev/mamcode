@@ -14,20 +14,28 @@ body {
   font-size: 15px;
   line-height: 1.6;
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
+#universe-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
 a {
-  color: var(--brand-600);
+  color: var(--text-secondary);
   text-decoration: none;
 }
 
-[data-theme="dark"] a {
-  color: var(--brand-400);
-}
-
 a:hover {
+  color: var(--text);
   text-decoration: underline;
 }
 
@@ -37,11 +45,7 @@ code {
   background: var(--code-bg);
   padding: 0.15em 0.4em;
   border-radius: 5px;
-  color: var(--brand-700);
-}
-
-[data-theme="dark"] code {
-  color: var(--brand-400);
+  color: var(--text);
 }
 
 pre {
@@ -92,11 +96,17 @@ pre code {
 
 .btn-primary {
   background: var(--brand-500);
-  color: #ffffff;
+  color: #06140f;
+  box-shadow: 0 4px 14px rgba(52, 211, 153, 0.14);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--brand-600);
+  background: var(--brand-400);
+  filter: brightness(1.04);
+}
+
+[data-theme="light"] .btn-primary {
+  color: #ffffff;
 }
 
 .btn-secondary {
@@ -138,6 +148,24 @@ pre code {
   border-radius: var(--radius-md);
 }
 
+.icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
 /* Huy hiệu (Badge) */
 .badge {
   display: inline-flex;
@@ -157,7 +185,7 @@ pre code {
 }
 
 [data-theme="dark"] .badge-brand {
-  background: rgba(16, 185, 129, 0.16);
+  background: rgba(52, 211, 153, 0.1);
   color: var(--brand-400);
 }
 
@@ -187,8 +215,9 @@ pre code {
 
 .progress-bar__fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-500), var(--brand-400));
+  background: var(--brand-400);
   border-radius: var(--radius-pill);
+  transform-origin: left center;
   transition: width 0.35s ease;
 }
 
@@ -202,6 +231,17 @@ pre code {
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Toast thông báo nhỏ */

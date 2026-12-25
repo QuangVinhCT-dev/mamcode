@@ -18,7 +18,7 @@
         '<div class="card" style="gap:8px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center">' +
             '<strong>' + esc(c.title) + '</strong>' +
-            '<span class="badge">' + p.done + '/' + p.total + ' bài</span>' +
+            '<span class="badge tabular-nums">' + p.done + ' / ' + p.total + ' bài</span>' +
           '</div>' +
           '<div class="progress-bar"><div class="progress-bar__fill" style="width:' + p.percent + '%"></div></div>' +
         '</div>'
@@ -30,14 +30,14 @@
         '<h1 class="section-title" style="font-size:28px">Tiến độ cá nhân</h1>' +
         '<p class="section-sub">Dữ liệu được lưu cục bộ trên trình duyệt. Hãy xuất file JSON định kỳ để sao lưu.</p>' +
         '<div class="stats-grid">' +
-          '<div class="stat-card"><div class="stat-card__value">' + totalDone + '/' + totalLessons + '</div><div class="stat-card__label">Bài học đã hoàn thành</div></div>' +
-          '<div class="stat-card"><div class="stat-card__value">' + percent + '%</div><div class="stat-card__label">Tỉ lệ hoàn thành</div></div>' +
-          '<div class="stat-card"><div class="stat-card__value">' + streak + ' 🔥</div><div class="stat-card__label">Chuỗi ngày học liên tiếp</div></div>' +
+          '<div class="stat-card"><div class="stat-card__value tabular-nums">' + totalDone + ' / ' + totalLessons + '</div><div class="stat-card__label">Bài học đã hoàn thành</div></div>' +
+          '<div class="stat-card"><div class="stat-card__value tabular-nums">' + percent + '%</div><div class="stat-card__label">Tỉ lệ hoàn thành</div></div>' +
+          '<div class="stat-card"><div class="stat-card__value tabular-nums"><svg class="icon streak-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-3.8-2.8-6-4.6-8.1-.8 2.2-2.1 3.1-3.2 3.6C11.7 7.2 10.2 4.7 7.6 2 8.1 7.1 5 9.2 5 14a7 7 0 0 0 7 8Z"/><path d="M12 22a3.5 3.5 0 0 0 3.5-3.5c0-1.7-1.2-2.8-2.5-4-.4 1.3-1.2 2-2.1 2.5-.1-1.2-.7-2.1-1.7-3.1.1 3.1-1 3.6-1 4.6A3.5 3.5 0 0 0 12 22Z"/></svg>' + streak + '</div><div class="stat-card__label">Chuỗi ngày học liên tiếp</div></div>' +
         '</div>' +
         '<div class="card-grid" style="grid-template-columns:1fr">' + courseRows + '</div>' +
         '<div class="progress-actions">' +
-          '<button class="btn btn-primary" data-btn-export>⬇ Xuất tiến độ (JSON)</button>' +
-          '<label class="btn btn-secondary" style="cursor:pointer">⬆ Nhập tiến độ (JSON)<input type="file" accept="application/json" hidden data-input-import /></label>' +
+          '<button class="btn btn-primary" data-btn-export><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg> Xuất tiến độ (JSON)</button>' +
+          '<label class="btn btn-secondary" style="cursor:pointer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M5 21h14"/></svg> Nhập tiến độ (JSON)<input type="file" accept="application/json" hidden data-input-import /></label>' +
           '<button class="btn btn-ghost" data-btn-reset-all>Xóa toàn bộ tiến độ</button>' +
         '</div>' +
       '</div>';

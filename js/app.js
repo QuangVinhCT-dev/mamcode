@@ -32,6 +32,8 @@
     }
 
     MC.theme.apply(MC.theme.current);
+    if (MC.universe) MC.universe.setMode(route.name);
+    if (MC.motion) MC.motion.routeChanged(main, route.name);
     window.scrollTo(0, 0);
   };
 
@@ -39,6 +41,9 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-action="toggle-theme"]')) {
       MC.theme.toggle();
+    }
+    if (e.target.closest('[data-action="toggle-universe"]') && MC.universe) {
+      MC.universe.toggle();
     }
   });
 

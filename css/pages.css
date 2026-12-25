@@ -11,13 +11,13 @@
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1.18;
   font-weight: 800;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.03em;
   margin: 12px 0 14px;
 }
 
 .hero__title em {
   font-style: normal;
-  color: var(--brand-500);
+  color: var(--text);
 }
 
 .hero__desc {
@@ -39,6 +39,8 @@
   border-radius: var(--radius-lg);
   padding: 20px;
   box-shadow: var(--shadow-md);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .hero-card__row {
@@ -72,6 +74,9 @@
 }
 
 .card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -81,12 +86,35 @@
   gap: 10px;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(210, 224, 244, 0.07),
+    transparent 66%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--brand-400);
+  border-color: var(--border-hover);
+}
+
+.card:hover::before,
+.card:focus-within::before {
+  opacity: 1;
 }
 
 .course-icon {
@@ -98,6 +126,7 @@
   font-weight: 800;
   font-size: 15px;
   color: #ffffff;
+  filter: saturate(0.72);
 }
 
 .card h3 {
@@ -124,6 +153,8 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 18px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .stat-card__value {
@@ -187,11 +218,11 @@
 .glossary-item__term {
   font-family: var(--font-mono);
   font-weight: 700;
-  color: var(--brand-600);
+  color: var(--text);
 }
 
 [data-theme="dark"] .glossary-item__term {
-  color: var(--brand-400);
+  color: var(--text);
 }
 
 .progress-actions {
@@ -208,6 +239,78 @@
   padding: 28px;
   text-align: center;
   color: var(--text-secondary);
+}
+
+.course-preview-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.course-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.course-preview-item .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--brand-400);
+}
+
+.course-preview-item.is-locked {
+  color: var(--text-muted);
+}
+
+.course-preview-item.is-locked .icon {
+  color: var(--text-muted);
+}
+
+.lesson-chapter-heading {
+  margin: 18px 2px 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lesson-chapter-heading:first-child {
+  margin-top: 2px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.lesson-list-item .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+}
+
+.lesson-list-item.is-current .icon,
+.lesson-list-item.is-complete .icon {
+  color: var(--brand-400);
+}
+
+.streak-icon {
+  width: 17px;
+  height: 17px;
+  margin-right: 3px;
+  color: var(--brand-400);
+  vertical-align: -3px;
+}
+
+[data-theme="light"] .card::before {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(92, 112, 143, 0.07),
+    transparent 66%
+  );
 }
 
 @media (max-width: 820px) {

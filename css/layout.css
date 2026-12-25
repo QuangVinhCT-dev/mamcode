@@ -1,5 +1,7 @@
 /* Bố cục chung: header, vùng nội dung chính, footer */
 #app {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -11,6 +13,8 @@
   z-index: 100;
   height: var(--header-h);
   background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -72,7 +76,7 @@
 }
 
 [data-theme="dark"] .main-nav a.is-active {
-  background: rgba(16, 185, 129, 0.16);
+  background: rgba(52, 211, 153, 0.09);
   color: var(--brand-400);
 }
 
@@ -80,6 +84,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.universe-toggle {
+  color: var(--text-muted);
+}
+
+.universe-toggle[aria-pressed="true"] {
+  color: var(--text-secondary);
 }
 
 .app-main {
@@ -102,6 +114,11 @@
   text-align: center;
   font-size: 13px;
   color: var(--text-muted);
+}
+
+[data-theme="light"] .site-header,
+[data-theme="light"] .site-footer {
+  background: var(--surface);
 }
 
 /* Ẩn footer chung khi đang ở màn hình học 3 cột */

@@ -24,7 +24,7 @@
           '<h3>' + esc(c.title) + '</h3>' +
           '<p>' + esc(c.description) + '</p>' +
           '<div class="muted" style="font-size:12.5px">' +
-            (c.lessons && c.lessons.length ? (prog.done + '/' + prog.total + ' bài hoàn thành') : esc(c.plannedLabel || 'Đang biên soạn')) +
+            (c.lessons && c.lessons.length ? ('<span class="tabular-nums">' + prog.done + ' / ' + prog.total + '</span> bài hoàn thành') : esc(c.plannedLabel || 'Đang biên soạn')) +
           '</div>' +
           (c.lessons && c.lessons.length
             ? '<div class="progress-bar"><div class="progress-bar__fill" style="width:' + prog.percent + '%"></div></div>'
@@ -48,8 +48,8 @@
           '</div>' +
           '<div class="hero-card">' +
             '<div style="font-weight:800;margin-bottom:8px">Tiến độ của bạn</div>' +
-            '<div class="hero-card__row"><span>Bài đã hoàn thành</span><strong>' + totalDone + ' / ' + allLessons + '</strong></div>' +
-            '<div class="hero-card__row"><span>Chuỗi ngày học</span><strong>' + streak + ' ngày 🔥</strong></div>' +
+            '<div class="hero-card__row"><span>Bài đã hoàn thành</span><strong class="tabular-nums">' + totalDone + ' / ' + allLessons + '</strong></div>' +
+            '<div class="hero-card__row"><span>Chuỗi ngày học</span><strong class="tabular-nums"><svg class="icon streak-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-3.8-2.8-6-4.6-8.1-.8 2.2-2.1 3.1-3.2 3.6C11.7 7.2 10.2 4.7 7.6 2 8.1 7.1 5 9.2 5 14a7 7 0 0 0 7 8Z"/><path d="M12 22a3.5 3.5 0 0 0 3.5-3.5c0-1.7-1.2-2.8-2.5-4-.4 1.3-1.2 2-2.1 2.5-.1-1.2-.7-2.1-1.7-3.1.1 3.1-1 3.6-1 4.6A3.5 3.5 0 0 0 12 22Z"/></svg>' + streak + ' ngày</strong></div>' +
             '<div class="hero-card__row"><span>Chế độ chạy code</span><span class="badge badge-success">Sandbox an toàn</span></div>' +
             '<div class="hero-card__row"><span>Lưu tiến độ</span><span class="badge">Trình duyệt + JSON</span></div>' +
           '</div>' +
