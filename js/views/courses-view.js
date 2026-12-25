@@ -32,7 +32,7 @@
             '<div class="course-icon" style="background:' + esc(c.color) + '">' + esc(c.badge) + '</div>' +
             '<div>' +
               '<h3 style="margin:0">' + esc(c.title) + '</h3>' +
-              '<div class="muted" style="font-size:12.5px">' + (lessons.length ? (prog.done + '/' + prog.total + ' bài (' + prog.percent + '%)') : esc(c.plannedLabel || 'Sắp ra mắt')) + '</div>' +
+              '<div class="muted" style="font-size:12.5px">' + (lessons.length ? (prog.done + '/' + prog.total + ' bài (' + prog.percent + '%)') : esc(c.plannedLabel || 'Chưa có bài học')) + '</div>' +
             '</div>' +
           '</div>' +
           '<p>' + esc(c.description) + '</p>' +

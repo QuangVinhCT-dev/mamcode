@@ -173,6 +173,8 @@
       'if (TESTS && TESTS.length) {',
       '  window.addEventListener("load", function(){',
       '    setTimeout(function(){',
+      '      void (document.documentElement && document.documentElement.offsetHeight);',
+      '      if (document.body) void document.body.getBoundingClientRect();',
       '      Promise.all(TESTS.map(evalTest)).then(function(results){',
       '        send("test-results", results);',
       '      });',
@@ -266,10 +268,14 @@
         const iframe = document.createElement('iframe');
         iframe.setAttribute('sandbox', 'allow-scripts');
         iframe.style.position = 'fixed';
+        iframe.style.left = '0';
+        iframe.style.top = '0';
         iframe.style.width = viewportWidth + 'px';
         iframe.style.height = '800px';
-        iframe.style.left = '-9999px';
-        iframe.style.top = '-9999px';
+        iframe.style.opacity = '0';
+        iframe.style.pointerEvents = 'none';
+        iframe.style.zIndex = '-1';
+        iframe.style.border = '0';
         iframe.setAttribute('aria-hidden', 'true');
 
         let settled = false;

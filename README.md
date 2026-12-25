@@ -1,6 +1,6 @@
 # MầmCode Web V1
 
-Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy trong trình duyệt và lưu tiến độ cục bộ. Dự án hiện ở mốc phát triển **v0.x**.
+Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy trong trình duyệt và lưu tiến độ cục bộ. Nội dung V1 đã hoàn thiện đủ năm khóa; sẵn sàng chốt **v1.0.0** sau khi xác nhận các bài mới trên trình duyệt.
 
 ## Trạng thái V1
 
@@ -10,10 +10,10 @@ Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy tron
 | CSS | 26 | 26/26 PASS trên GitHub Pages |
 | JavaScript | 36 | 36/36 PASS trên GitHub Pages |
 | Python | 30 (`py-01` → `py-30`) | 30/30 PASS |
-| Công cụ nghề nghiệp | 10 (`career-01` → `career-10`) | Chương 1–2 — chờ xác nhận |
-| **Đã PASS (4 khóa)** | **128** | **128/128 PASS** |
+| Công cụ nghề nghiệp | 14 (`career-01` → `career-14`) | Chương 1–2: 10/10 PASS; Chương 3: chờ xác nhận |
+| **Tổng nội dung V1** | **142** | **138/138 đã PASS; 4 bài mới chờ xác nhận** |
 
-Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp đều thuộc V1. HTML 36/36, CSS 26/26, JavaScript 36/36 và Python 30/30 đã PASS (128/128). Khóa Công cụ nghề nghiệp hiện có 10 bài Chương 1–2, chờ xác nhận trên Single Runner. Bước cuối là Giai đoạn F3.2: 40 câu phỏng vấn Junior. Chỉ phát hành **v1.0.0** khi hoàn thiện đủ cả năm khóa.
+Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp đã có đủ 142 bài V1. Trước Chương 3, 138/138 bài đã PASS; bốn bài mới có 40 câu phỏng vấn Junior và cần xác nhận trên Single Runner. Sau khi người dùng xác nhận 14/14 bài Công cụ nghề nghiệp, dự án sẵn sàng chốt **v1.0.0**. V2 dành cho các nâng cấp lớn sau này.
 
 ## Chạy và kiểm tra
 
@@ -69,6 +69,10 @@ content/
   career/
     ch01-git-terminal.js
     ch02-tai-lieu-cv.js
+    ch03a-phong-van-html.js
+    ch03b-phong-van-css.js
+    ch03c-phong-van-js.js
+    ch03d-phong-van-python.js
 css/
   base.css
   editor-theme.css
@@ -106,4 +110,4 @@ Mỗi file chương hiện chứa các bài của một chương; giữ file m�
 
 ## Định hướng phiên bản
 
-HTML, CSS, JavaScript và Python đã PASS tổng cộng 128/128 bài. Giai đoạn F3.1 đã biên soạn 10 bài Công cụ nghề nghiệp thuộc Chương 1–2, chờ xác nhận trên Single Runner. Bước cuối cùng là Giai đoạn F3.2: 40 câu phỏng vấn Junior. Bản V2 dành cho các nâng cấp lớn sau này, chẳng hạn thêm ngôn ngữ lập trình mới và đại tu UI/UX.
+HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp hiện có đủ 142 bài V1 (36 + 26 + 36 + 30 + 14). 138/138 bài đã được xác nhận trước khi thêm bốn bài phỏng vấn; các bài `career-11` → `career-14` cần xác nhận trên Single Runner. Sau khi xác nhận đủ 14/14 bài nghề nghiệp, dự án sẵn sàng chốt **v1.0.0**. Bản V2 dành cho các nâng cấp lớn sau này, chẳng hạn thêm ngôn ngữ lập trình mới và đại tu UI/UX.

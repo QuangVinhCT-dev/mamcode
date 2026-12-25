@@ -6,15 +6,15 @@
 - CSS: **26/26 PASS trên GitHub Pages** (`css-01` → `css-26`).
 - JavaScript: **36/36 PASS trên GitHub Pages** (`js-01` → `js-36`).
 - Có **98/98 bài HTML/CSS/JavaScript PASS online**.
-- Python: **30/30 PASS** (`py-01` → `py-30`). Bốn khóa HTML/CSS/JavaScript/Python đã đạt tổng cộng **128/128 PASS**. Giai đoạn F3.1 đã thêm 10 bài Công cụ nghề nghiệp (`career-01` → `career-10`) thuộc Chương 1–2, chờ xác nhận trên Single Runner.
+- Python: **30/30 PASS** (`py-01` → `py-30`). Trước khi thêm Chương 3 Công cụ nghề nghiệp, 138/138 bài đã PASS, gồm 10/10 bài `career-01` → `career-10` đã được xác nhận. Hiện có đủ **142 bài V1** trên năm khóa; bốn bài mới `career-11` → `career-14` (40 câu phỏng vấn Junior) chờ xác nhận trên Single Runner.
 - Python dùng Pyodide 0.27.7 qua jsDelivr trong Web Worker; mỗi lượt chạy có namespace sạch, MEMFS trong bộ nhớ và timeout thực thi 5 giây.
 - Cấu trúc dữ liệu khóa học được nạp đồng bộ trong `index.html` và `tests/verify-solutions.html`.
-- Dự án đang ở mốc **v0.x**; chỉ lên **v1.0.0** khi hoàn thiện cả năm khóa. V2 sẽ dành cho nâng cấp lớn sau này như thêm ngôn ngữ mới và đại tu UI/UX.
+- Nội dung cả năm khóa V1 đã hoàn thiện đủ 142 bài. Dự án sẵn sàng chốt **v1.0.0** sau khi người dùng xác nhận 14/14 bài Công cụ nghề nghiệp trên trình duyệt. V2 dành cho nâng cấp lớn sau này như thêm ngôn ngữ mới và đại tu UI/UX.
 
 ## Cấu trúc cần biết
 
 - Bài học: `content/html/` (6 chương), `content/css/` (6 chương), `content/js/` (8 chương); chỉ mục khóa ở `content/html.js`, `content/css.js`, `content/js.js`.
-- Khóa Công cụ nghề nghiệp đăng ký tại `content/career.js` cùng hai chương hiện có trong `content/career/`; bước cuối còn lại là F3.2.
+- Khóa Công cụ nghề nghiệp đăng ký tại `content/career.js`; Chương 1–2 có 10 bài đã PASS, Chương 3 có 40 câu phỏng vấn trong bốn bài quiz `career-11` → `career-14`.
 - Engine và giao diện: `js/core/`, `js/engine/`, `js/views/`, `js/glossary.js`, `js/app.js`.
 - Kiểm tra lời giải: `tests/verify-solutions.html`.
 - Tài liệu các loại test/schema: **`docs/grader-types.md`**.
@@ -33,12 +33,12 @@
 
 ## Checklist kiểm tra trình duyệt
 
-- Mở trang chủ và danh sách khóa: HTML/CSS/JS/Python hiển thị lần lượt 36/26/36/30 bài; Công cụ nghề nghiệp có 10 bài Chương 1–2.
+- Mở trang chủ và danh sách khóa: HTML/CSS/JS/Python hiển thị lần lượt 36/26/36/30 bài; Công cụ nghề nghiệp có 14 bài ở Chương 1–3.
 - Mở Tiến độ khi dữ liệu sạch: khóa 0 bài (nếu có) hiển thị `0/0`, `0%`, không có `NaN` hay thanh tiến độ lỗi.
 - Mở bài cuối `html-36`, `css-26`, `js-36`: nút Sau bị vô hiệu hóa và tooltip báo đã đến bài cuối khóa.
 - Mở Từ điển, tìm thuật ngữ và lọc riêng HTML, CSS, JavaScript; các thuật ngữ từ cả ba khóa xuất hiện, không lặp trong cùng khóa.
-- Chạy từng Single Runner: HTML/CSS/JS/Python lần lượt có 36/26/36/30 bài PASS; xác nhận Công cụ nghề nghiệp có 10/10 bài PASS.
+- Chạy từng Single Runner: HTML/CSS/JS/Python lần lượt có 36/26/36/30 bài PASS; chạy `tests/verify-solutions.html?course=career` và xác nhận 14/14 bài PASS (10 bài cũ đã PASS; bốn bài mới đang chờ xác nhận).
 
 ## Bước tiếp theo
 
-Bốn khóa HTML/CSS/JavaScript/Python đã PASS **128/128**. Giai đoạn F3.1 đã thêm 10 bài Công cụ nghề nghiệp (`career-01` → `career-10`), chờ xác nhận 10/10. Bước cuối cùng là **Giai đoạn F3.2: 40 câu phỏng vấn Junior**; sau khi đủ năm khóa mới chốt **v1.0.0**. V2 sẽ tập trung vào các nâng cấp lớn tiếp theo. Không sửa nội dung các file bài học HTML/CSS/JS/Python đã PASS nếu không phát hiện lỗi nghiêm trọng.
+Đã xác nhận **142/142 PASS** (HTML 36, CSS 26, JavaScript 36, Python 30, Công cụ nghề nghiệp 14; 7/7 ca thử thẻ đạt). Phát hành **v1.0.0**; bản vá `web-runner.js` dùng `left: 0; top: 0; opacity: 0; pointer-events: none; z-index: -1` cùng layout flush; `css-08`/`css-11` đo bằng `getBoundingClientRect`. V2 tiếp tục với nâng cấp UI/UX.

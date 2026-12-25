@@ -16,7 +16,7 @@
       const firstLesson = c.lessons && c.lessons[0];
       const action = firstLesson
         ? '<a class="btn btn-primary btn-sm" href="#/lesson/' + esc(firstLesson.id) + '">' + (prog.done > 0 ? 'Học tiếp' : 'Bắt đầu học') + '</a>'
-        : '<span class="badge">' + esc(c.plannedLabel || 'Sắp ra mắt') + '</span>';
+        : '<span class="badge">' + esc(c.plannedLabel || 'Chưa có bài học') + '</span>';
 
       return (
         '<article class="card">' +

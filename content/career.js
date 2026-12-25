@@ -5,6 +5,6 @@ window.MamCode.registerCourse({
   title: 'Công cụ nghề nghiệp & Phỏng vấn',
   badge: 'DEV',
   color: '#7c3aed',
-  description: 'Khóa Công cụ nghề nghiệp gồm thực hành Terminal/Git, tài liệu kỹ thuật, cộng tác và hồ sơ ứng tuyển Junior.',
-  plannedLabel: '10 bài Chương 1–2 đã biên soạn — chờ xác nhận'
+  description: 'Khóa Công cụ nghề nghiệp gồm Terminal/Git, tài liệu kỹ thuật, cộng tác, hồ sơ ứng tuyển và luyện phỏng vấn Junior.',
+  plannedLabel: '14 bài hoàn chỉnh — gồm 40 câu phỏng vấn Junior'
 });
