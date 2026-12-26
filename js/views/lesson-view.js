@@ -11,6 +11,11 @@
     const nextIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 18 6-6-6-6M4 12h12"/></svg>';
     const hintIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 4h4m-2-20a7 7 0 0 0-4 12.75c.6.42 1 1.12 1 1.9V17h6v-.35c0-.78.4-1.48 1-1.9A7 7 0 0 0 12 2Z"/></svg>';
     const eyeIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const resetIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>';
+    const listIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>';
+    const sparkleIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>';
+    const warningIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg>';
+    const outputIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
     const lesson = MC.getLesson(params.lessonId);
 
     if (!lesson) {
@@ -146,7 +151,7 @@
             '<div class="pane-header">' +
               '<span>' + (isQuiz ? 'Câu hỏi trắc nghiệm' : isCli ? 'Terminal mô phỏng' : 'Trình soạn code (' + esc(lesson.type.toUpperCase()) + ')') + '</span>' +
               '<div class="pane-header__actions">' +
-                '<button class="btn btn-ghost btn-sm" data-btn-reset title="' + (isQuiz ? 'Bỏ chọn đáp án' : 'Khôi phục code khởi đầu') + '">↺ ' + (isQuiz ? 'Bỏ chọn' : 'Đặt lại') + '</button>' +
+                '<button class="btn btn-ghost btn-sm" data-btn-reset title="' + (isQuiz ? 'Bỏ chọn đáp án' : 'Khôi phục code khởi đầu') + '">' + resetIcon + ' ' + (isQuiz ? 'Bỏ chọn' : 'Đặt lại') + '</button>' +
                 '<button class="btn btn-secondary btn-sm" data-btn-run' + (isQuiz ? ' hidden' : '') + '>' + playIcon + ' ' + (isCli ? 'Chạy lệnh' : 'Chạy') + '</button>' +
                 '<button class="btn btn-primary btn-sm" data-btn-submit>' + checkIcon + ' ' + (isQuiz ? 'Chấm bài' : isCli ? 'Chấm lệnh' : 'Nộp bài') + '</button>' +
               '</div>' +
@@ -165,13 +170,13 @@
                 '<span>' + (isCli ? 'Terminal output' : isQuiz ? 'Giải thích từng câu' : 'Console') + '</span>' +
                 '<button class="btn btn-ghost btn-sm" style="color:#94a3b8;padding:2px 6px" data-btn-clear-console>Xóa</button>' +
               '</div>' +
-              '<div class="console-panel__body" data-console-body><div class="muted" style="color:#64748b">' + (isCli ? 'Kết quả lệnh sẽ hiển thị tại đây.' : isQuiz ? 'Giải thích sẽ hiện sau khi chấm bài.' : 'Console sẽ hiển thị thông báo và lỗi tại đây.') + '</div></div>' +
+              '<div class="console-panel__body" data-console-body><div class="console-placeholder">' + (isCli ? 'Kết quả lệnh sẽ hiển thị tại đây.' : isQuiz ? 'Giải thích sẽ hiện sau khi chấm bài.' : 'Console sẽ hiển thị thông báo và lỗi tại đây.') + '</div></div>' +
             '</div>' +
           '</section>' +
         '</main>' +
 
         '<footer class="lesson-footer">' +
-          '<button class="btn btn-secondary btn-sm" data-btn-list>☰ Danh sách bài (' + (idx + 1) + '/' + lessons.length + ')</button>' +
+          '<button class="btn btn-secondary btn-sm" data-btn-list>' + listIcon + ' Danh sách bài (' + (idx + 1) + '/' + lessons.length + ')</button>' +
           '<div style="display:flex;gap:8px">' +
             '<button class="btn btn-secondary btn-sm" data-btn-prev' + (prevLesson ? '' : ' disabled') + '><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 18-6-6 6-6M8 12h12"/></svg> Trước</button>' +
             '<button class="btn btn-primary btn-sm" data-btn-next' + (nextUnlocked ? '' : ' disabled title="' + esc(nextButtonTitle) + '"') + '>Sau <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 18 6-6-6-6M4 12h12"/></svg></button>' +
@@ -193,6 +198,10 @@
     const progressFill = container.querySelector('[data-progress-fill]');
     const progressText = container.querySelector('[data-progress-text]');
 
+    function showGradeMotion(passed) {
+      if (MC.motion) MC.motion.lessonResult(container, gradeBox, passed);
+    }
+
     function switchMobileTab(name) {
       container.querySelectorAll('[data-pane-tab]').forEach(function (b) {
         b.classList.toggle('is-active', b.getAttribute('data-pane-tab') === name);
@@ -213,7 +222,10 @@
       }
       const line = document.createElement('div');
       line.className = 'console-line' + (entry.level === 'error' ? ' console-line--error' : (entry.level === 'warn' ? ' console-line--warn' : ''));
-      line.textContent = (entry.level === 'error' ? '✖ ' : entry.level === 'warn' ? '⚠ ' : '› ') + entry.text;
+      line.innerHTML = entry.level === 'error' ? crossIcon : entry.level === 'warn' ? warningIcon : outputIcon;
+      const message = document.createElement('span');
+      message.textContent = entry.text;
+      line.appendChild(message);
 
       if (entry.level === 'error') {
         const vi = MC.errorTranslator.explain(entry.text);
@@ -349,7 +361,7 @@
           }
           gradeBox.innerHTML =
             '<div class="grade-result grade-result--pass">' +
-              '<strong>🎉 Xuất sắc! Bạn đã hoàn thành bài học này.</strong>' +
+              '<strong>' + sparkleIcon + ' Xuất sắc! Bạn đã hoàn thành bài học này.</strong>' +
               '<ol class="quiz-feedback">' + feedbackHtml + '</ol>' +
               (nextLesson ? '<div style="margin-top:8px"><button class="btn btn-primary btn-sm" data-inline-next>Sang bài tiếp theo ' + nextIcon + '</button></div>' : '') +
             '</div>';
@@ -366,6 +378,7 @@
             '</div>';
           MC.utils.toast('Còn câu hỏi chưa trả lời đúng.', 'error');
         }
+        showGradeMotion(res.passed);
         if (window.innerWidth <= 980) switchMobileTab('theory');
         return;
       }
@@ -388,7 +401,7 @@
         }
         gradeBox.innerHTML =
           '<div class="grade-result grade-result--pass">' +
-            '<strong>🎉 Xuất sắc! Bạn đã hoàn thành bài học này.</strong>' +
+            '<strong>' + sparkleIcon + ' Xuất sắc! Bạn đã hoàn thành bài học này.</strong>' +
             (nextLesson ? '<div style="margin-top:8px"><button class="btn btn-primary btn-sm" data-inline-next>Sang bài tiếp theo ' + nextIcon + '</button></div>' : '') +
           '</div>';
         const inlineNext = gradeBox.querySelector('[data-inline-next]');
@@ -408,6 +421,7 @@
         MC.utils.toast('Còn ' + fails.length + ' yêu cầu chưa đạt.', 'error');
       }
 
+      showGradeMotion(res.passed);
       if (window.innerWidth <= 980) switchMobileTab('theory');
     }
 

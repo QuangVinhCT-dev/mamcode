@@ -7,6 +7,8 @@
     const main = document.getElementById('app-main');
     if (!main) return;
 
+    if (MC.motion) MC.motion.beforeRouteChange();
+
     const isLesson = route.name === 'lesson';
     document.body.classList.toggle('mode-lesson', isLesson);
 
