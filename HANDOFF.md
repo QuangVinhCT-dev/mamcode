@@ -42,3 +42,10 @@
 ## Bước tiếp theo
 
 Đã xác nhận **142/142 PASS** (HTML 36, CSS 26, JavaScript 36, Python 30, Công cụ nghề nghiệp 14; 7/7 ca thử thẻ đạt). Phát hành **v1.0.0**; bản vá `web-runner.js` dùng `left: 0; top: 0; opacity: 0; pointer-events: none; z-index: -1` cùng layout flush; `css-08`/`css-11` đo bằng `getBoundingClientRect`. V2 tiếp tục với nâng cấp UI/UX.
+
+## V2 — Giai đoạn 2: Nền vũ trụ tương tác
+
+- `js/ui/universe-bg.js` dùng canvas 2D 3 tầng, route intensity, interaction pointer/tap, giảm sao khi FPS thấp, dừng theo visibility và một khung tĩnh với reduced-motion.
+- Phương án lớp đã chọn: `html` nền đen, `body` trong suốt, canvas `position: fixed; inset: 0; z-index: -1; pointer-events: none`. Đã kiểm tra hiển thị trên trang chủ bằng `file://`; canvas không chặn hit-test. Giữ nguyên, không nâng canvas lên `z-index: 0`.
+- Đã kiểm tra route trang chủ/khóa học/bài học cho mức `1.0 / 0.55 / 0.18`, Light ẩn canvas và giữ nền chấm tĩnh, nút bật/tắt lưu `mamcode_universe_motion`, reduced-motion không thêm ticker callback, CodeMirror vẫn nhận gõ và drawer có lớp trên canvas.
+- Khi kiểm tra thủ công trước phát hành, kiểm tra thêm modal/toast và dropdown gợi ý CodeMirror nếu addon gợi ý được bật; chúng phải luôn nằm phía trên nền canvas.

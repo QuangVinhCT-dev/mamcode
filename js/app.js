@@ -32,7 +32,10 @@
     }
 
     MC.theme.apply(MC.theme.current);
-    if (MC.universe) MC.universe.setMode(route.name);
+    if (MC.universe) {
+      MC.universe.setIntensity(route.name === 'home' ? 1 : (isLesson ? 0.18 : 0.55));
+      MC.universe.syncButtons();
+    }
     if (MC.motion) MC.motion.routeChanged(main, route.name);
     window.scrollTo(0, 0);
   };
