@@ -1,94 +1,129 @@
 /* Biến thiết kế MầmCode — Dark Universe mặc định, Titanium Light khi người học chọn */
 :root {
-  --brand-50: rgba(52, 211, 153, 0.1);
-  --brand-100: rgba(52, 211, 153, 0.16);
-  --brand-400: #34d399;
-  --brand-500: #34d399;
-  --brand-600: #159b70;
-  --brand-700: #087653;
+  color-scheme: dark;
 
-  --success: #34d399;
-  --success-bg: rgba(52, 211, 153, 0.12);
-  --warning: #e8bd76;
+  --bg-0: #000000;
+  --bg-1: #07080C;
+  --bg-2: #0D0F15;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text-1: #F5F5F7;
+  --text-2: #A1A1A6;
+  --text-3: #8E8E93;
+  --accent: #3DDC97;
+
+  --brand-50: rgba(61, 220, 151, 0.1);
+  --brand-100: rgba(61, 220, 151, 0.16);
+  --brand-400: var(--accent);
+  --brand-500: var(--accent);
+  --brand-600: #20B77A;
+  --brand-700: #159B68;
+
+  --success: var(--accent);
+  --success-bg: rgba(61, 220, 151, 0.12);
+  --warning: #E8BD76;
   --warning-bg: rgba(202, 150, 61, 0.13);
-  --danger: #f28b8b;
+  --danger: #F28B8B;
   --danger-bg: rgba(205, 75, 75, 0.14);
-  --info: #8bbbe8;
+  --info: #8BBBE8;
   --info-bg: rgba(96, 150, 203, 0.14);
 
-  --bg: #05070c;
-  --bg-gradient: radial-gradient(ellipse at 50% -18%, rgba(44, 63, 91, 0.18), transparent 56%), linear-gradient(145deg, #05070c 0%, #090e1a 100%);
-  --surface: rgba(14, 19, 30, 0.72);
-  --surface-alt: rgba(20, 27, 41, 0.9);
-  --surface-elevated: #111722;
-  --lesson-surface: rgba(12, 17, 27, 0.94);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --border-hover: rgba(255, 255, 255, 0.18);
+  --bg: var(--bg-0);
+  --bg-gradient: none;
+  --surface: var(--bg-1);
+  --surface-alt: var(--bg-2);
+  --surface-elevated: #12141A;
+  --lesson-surface: var(--bg-1);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --border-hover: rgba(255, 255, 255, 0.24);
 
-  --text: #f2f5fa;
-  --text-secondary: #96a0b5;
-  --text-muted: #647087;
-  --text-faint: #647087;
+  --text: var(--text-1);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-faint: var(--text-3);
 
-  --code-bg: #111824;
-  --console-bg: #080c13;
-  --console-text: #e1e7f0;
+  --code-bg: #101116;
+  --console-bg: #050609;
+  --console-text: #E8E8ED;
+  --console-muted: #A1A1A6;
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.16);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.22);
-  --shadow-lg: 0 20px 54px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.28);
 
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  --radius-sm: 7px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+  --radius-0: 0;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-sm: var(--radius-2);
+  --radius-md: var(--radius-4);
+  --radius-lg: var(--radius-6);
 
-  --header-h: 64px;
+  --header-h: 56px;
   --lesson-footer-h: 56px;
-  --transition: 0.2s ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-160: 160ms;
+  --duration-280: 280ms;
+  --duration-480: 480ms;
+  --duration-800: 800ms;
+  --transition: var(--duration-160) var(--ease-out);
 }
 
 [data-theme="light"] {
-  --brand-50: #e9f7f1;
-  --brand-100: #d4efe3;
-  --brand-400: #268b68;
-  --brand-500: #187b5b;
-  --brand-600: #12684d;
-  --brand-700: #10573f;
+  color-scheme: light;
 
-  --success: #187b5b;
-  --success-bg: #e5f3ec;
-  --warning: #8a5b12;
-  --warning-bg: #faf1df;
-  --danger: #a33c3c;
-  --danger-bg: #f8e9e8;
-  --info: #356b9c;
-  --info-bg: #e8f0f8;
+  --bg-0: #FFFFFF;
+  --bg-1: #F5F5F7;
+  --bg-2: #EBEBEF;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --text-1: #1D1D1F;
+  --text-2: #515154;
+  --text-3: #636366;
+  --accent: #067A4C;
 
-  --bg: #f1f3f6;
-  --bg-gradient: linear-gradient(145deg, #f7f8fa 0%, #edf0f4 100%);
-  --surface: rgba(255, 255, 255, 0.86);
-  --surface-alt: rgba(244, 246, 249, 0.96);
-  --surface-elevated: #ffffff;
-  --lesson-surface: rgba(250, 251, 253, 0.98);
-  --border: rgba(31, 42, 57, 0.1);
-  --border-strong: rgba(31, 42, 57, 0.17);
-  --border-hover: rgba(31, 42, 57, 0.24);
+  --brand-50: rgba(6, 122, 76, 0.08);
+  --brand-100: rgba(6, 122, 76, 0.14);
+  --brand-400: var(--accent);
+  --brand-500: var(--accent);
+  --brand-600: #08784B;
+  --brand-700: #08663F;
 
-  --text: #171b23;
-  --text-secondary: #4c5666;
-  --text-muted: #687384;
-  --text-faint: #778293;
+  --success: var(--accent);
+  --success-bg: #E5F3EC;
+  --warning: #80520B;
+  --warning-bg: #FAF1DF;
+  --danger: #A33C3C;
+  --danger-bg: #F8E9E8;
+  --info: #356B9C;
+  --info-bg: #E8F0F8;
 
-  --code-bg: #edf0f4;
-  --console-bg: #121821;
-  --console-text: #e7ebf0;
+  --bg: var(--bg-0);
+  --bg-gradient: none;
+  --surface: var(--bg-1);
+  --surface-alt: var(--bg-2);
+  --surface-elevated: #FFFFFF;
+  --lesson-surface: var(--bg-1);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --border-hover: rgba(0, 0, 0, 0.28);
 
-  --shadow-sm: 0 2px 8px rgba(32, 43, 58, 0.05);
-  --shadow-md: 0 10px 28px rgba(32, 43, 58, 0.08);
-  --shadow-lg: 0 18px 46px rgba(32, 43, 58, 0.12);
+  --text: var(--text-1);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-faint: var(--text-3);
+
+  --code-bg: #EBEBEF;
+  --console-bg: #1D1D1F;
+  --console-text: #F5F5F7;
+  --console-muted: #A1A1A6;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
