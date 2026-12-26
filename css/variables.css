@@ -1,80 +1,170 @@
-/* Biến thiết kế (Design Tokens) cho MầmCode — hỗ trợ chế độ Sáng & Tối */
+/* Biến thiết kế MầmCode — Dark Universe mặc định, Titanium Light khi người học chọn */
 :root {
-  /* Màu thương hiệu MầmCode (xanh ngọc / mầm lá) */
-  --brand-50: #ecfdf5;
-  --brand-100: #d1fae5;
-  --brand-400: #34d399;
-  --brand-500: #10b981;
-  --brand-600: #059669;
-  --brand-700: #047857;
+  color-scheme: dark;
+  scrollbar-color: var(--line-strong) var(--bg-0);
 
-  /* Màu trạng thái */
-  --success: #16a34a;
-  --success-bg: #dcfce7;
-  --warning: #d97706;
-  --warning-bg: #fef3c7;
-  --danger: #dc2626;
-  --danger-bg: #fee2e2;
-  --info: #2563eb;
-  --info-bg: #dbeafe;
+  --bg-0: #000000;
+  --bg-1: #07080C;
+  --bg-2: #0D0F15;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text-1: #F5F5F7;
+  --text-2: #A1A1A6;
+  --text-3: #8E8E93;
+  --accent: #3DDC97;
+  --c-html: #FF7A45;
+  --c-css: #54B6E9;
+  --c-js: #F2D04F;
+  --c-py: #3DDC97;
+  --c-dev: #F278A5;
 
-  /* Giao diện Sáng (mặc định) */
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-alt: #f1f5f9;
-  --surface-elevated: #ffffff;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --brand-50: rgba(61, 220, 151, 0.1);
+  --brand-100: rgba(61, 220, 151, 0.16);
+  --brand-400: var(--accent);
+  --brand-500: var(--accent);
+  --brand-600: #20B77A;
+  --brand-700: #159B68;
 
-  --text: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --success: var(--accent);
+  --success-bg: rgba(61, 220, 151, 0.12);
+  --warning: #E8BD76;
+  --warning-bg: rgba(202, 150, 61, 0.13);
+  --danger: #F28B8B;
+  --danger-bg: rgba(205, 75, 75, 0.14);
+  --info: #8BBBE8;
+  --info-bg: rgba(96, 150, 203, 0.14);
 
-  --code-bg: #f1f5f9;
-  --console-bg: #0f172a;
-  --console-text: #e2e8f0;
+  --bg: var(--bg-0);
+  --bg-gradient: none;
+  --surface: var(--bg-1);
+  --surface-alt: var(--bg-2);
+  --surface-elevated: #12141A;
+  --lesson-surface: var(--bg-1);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --border-hover: rgba(255, 255, 255, 0.24);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+  --text: var(--text-1);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-faint: var(--text-3);
 
-  /* Phông chữ & kích thước */
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --code-bg: #101116;
+  --console-bg: #050609;
+  --console-text: #E8E8ED;
+  --console-muted: #A1A1A6;
+  --lesson-dark-page: #0F141C;
+  --lesson-dark-panel: #151C26;
+  --lesson-dark-card: #1C2533;
+  --lesson-dark-border: #2E3A4D;
+  --lesson-dark-control-border: #61718A;
+  --lesson-dark-text: #E6EDF3;
+  --lesson-dark-text-secondary: #B6C2D1;
+  --lesson-dark-text-muted: #9BA9BA;
+  --lesson-dark-code: #0B1220;
+  --lesson-dark-pass-bg: #173A32;
+  --lesson-dark-fail-bg: #402630;
+  --lesson-dark-warning-bg: #3B3321;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.28);
 
-  --header-h: 60px;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --radius-0: 0;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-sm: var(--radius-2);
+  --radius-md: var(--radius-4);
+  --radius-lg: var(--radius-6);
+
+  --header-h: 56px;
   --lesson-footer-h: 56px;
-  --transition: 0.18s ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-160: 160ms;
+  --duration-280: 280ms;
+  --duration-480: 480ms;
+  --duration-800: 800ms;
+  --transition: var(--duration-160) var(--ease-out);
 }
 
-/* Giao diện Tối */
-[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-alt: #1e293b;
-  --surface-elevated: #172033;
-  --border: #1e293b;
-  --border-strong: #334155;
+[data-theme="light"] {
+  color-scheme: light;
+  scrollbar-color: var(--line-strong) var(--bg-0);
 
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --bg-0: #FFFFFF;
+  --bg-1: #F5F5F7;
+  --bg-2: #EBEBEF;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --text-1: #1D1D1F;
+  --text-2: #515154;
+  --text-3: #636366;
+  --accent: #067A4C;
+  --c-html: #B64912;
+  --c-css: #0874A8;
+  --c-js: #8B6800;
+  --c-py: #067A4C;
+  --c-dev: #B43268;
 
-  --code-bg: #1e293b;
-  --console-bg: #020617;
-  --console-text: #e2e8f0;
+  --brand-50: rgba(6, 122, 76, 0.08);
+  --brand-100: rgba(6, 122, 76, 0.14);
+  --brand-400: var(--accent);
+  --brand-500: var(--accent);
+  --brand-600: #08784B;
+  --brand-700: #08663F;
 
-  --success-bg: rgba(22, 163, 74, 0.18);
-  --warning-bg: rgba(217, 119, 6, 0.2);
-  --danger-bg: rgba(220, 38, 38, 0.2);
-  --info-bg: rgba(37, 99, 235, 0.2);
+  --success: var(--accent);
+  --success-bg: #E5F3EC;
+  --warning: #80520B;
+  --warning-bg: #FAF1DF;
+  --danger: #A33C3C;
+  --danger-bg: #F8E9E8;
+  --info: #356B9C;
+  --info-bg: #E8F0F8;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --bg: var(--bg-0);
+  --bg-gradient: none;
+  --surface: var(--bg-1);
+  --surface-alt: var(--bg-2);
+  --surface-elevated: #FFFFFF;
+  --lesson-surface: var(--bg-1);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --border-hover: rgba(0, 0, 0, 0.28);
+
+  --text: var(--text-1);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-faint: var(--text-3);
+
+  --code-bg: #EBEBEF;
+  --console-bg: #1D1D1F;
+  --console-text: #F5F5F7;
+  --console-muted: #A1A1A6;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background-color: var(--bg-0);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background-color: var(--bg-0);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg-0);
+  border-radius: var(--radius-8);
+  background-color: var(--line-strong);
 }

@@ -12,23 +12,56 @@ body {
   height: 100%;
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text);
-  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
+html {
+  background: #000000;
+}
+
+html[data-theme="light"] {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.035) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
+
+body {
+  background: transparent;
+}
+
+#universe-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+html[data-theme="light"] #universe-canvas {
+  display: none !important;
+}
+
 a {
-  color: var(--brand-600);
+  color: var(--text-secondary);
   text-decoration: none;
 }
 
-[data-theme="dark"] a {
-  color: var(--brand-400);
+a:visited,
+a:hover,
+a:focus,
+a:active {
+  text-decoration: none;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--text);
+}
+
+a:active {
+  color: var(--text-1);
 }
 
 code {
@@ -36,12 +69,8 @@ code {
   font-size: 0.9em;
   background: var(--code-bg);
   padding: 0.15em 0.4em;
-  border-radius: 5px;
-  color: var(--brand-700);
-}
-
-[data-theme="dark"] code {
-  color: var(--brand-400);
+  border-radius: var(--radius-2);
+  color: var(--text);
 }
 
 pre {
@@ -50,7 +79,7 @@ pre {
   background: var(--console-bg);
   color: var(--console-text);
   padding: 12px 14px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-4);
   overflow-x: auto;
   margin: 10px 0;
   line-height: 1.5;
@@ -70,7 +99,7 @@ pre code {
   justify-content: center;
   gap: 6px;
   padding: 8px 14px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-4);
   border: 1px solid transparent;
   font-family: inherit;
   font-size: 14px;
@@ -85,18 +114,61 @@ pre code {
   transform: translateY(1px);
 }
 
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 1;
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+button:disabled {
+  opacity: 1;
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: 1;
+  color: var(--text-secondary);
+  background: var(--surface-alt);
   cursor: not-allowed;
 }
 
 .btn-primary {
   background: var(--brand-500);
-  color: #ffffff;
+  color: #000000;
+}
+
+[data-theme="light"] .btn-primary:not(:disabled) {
+  color: #FFFFFF;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--brand-600);
+  background: var(--brand-400);
+  border-color: var(--brand-600);
+}
+
+.btn-primary:disabled {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text-secondary);
+  box-shadow: none;
 }
 
 .btn-secondary {
@@ -135,7 +207,25 @@ pre code {
   width: 36px;
   height: 36px;
   padding: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-4);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
 }
 
 /* Huy hiệu (Badge) */
@@ -144,7 +234,7 @@ pre code {
   align-items: center;
   gap: 4px;
   padding: 2px 9px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-2);
   font-size: 12px;
   font-weight: 600;
   background: var(--surface-alt);
@@ -157,7 +247,7 @@ pre code {
 }
 
 [data-theme="dark"] .badge-brand {
-  background: rgba(16, 185, 129, 0.16);
+  background: var(--brand-50);
   color: var(--brand-400);
 }
 
@@ -179,21 +269,34 @@ pre code {
 /* Thanh tiến độ */
 .progress-bar {
   width: 100%;
-  height: 8px;
+  height: 2px;
   background: var(--surface-alt);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-2);
   overflow: hidden;
 }
 
 .progress-bar__fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-500), var(--brand-400));
-  border-radius: var(--radius-pill);
+  background: var(--brand-400);
+  border-radius: var(--radius-2);
+  transform-origin: left center;
   transition: width 0.35s ease;
 }
 
 .muted {
   color: var(--text-muted);
+}
+
+.is-loading,
+[aria-busy="true"] {
+  cursor: progress;
+}
+
+.skeleton {
+  min-height: 1em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
 }
 
 .sr-only {
@@ -202,6 +305,17 @@ pre code {
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Toast thông báo nhỏ */
@@ -220,9 +334,9 @@ pre code {
   background: var(--surface-elevated);
   color: var(--text);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--brand-500);
+  border-left: 1px solid var(--brand-500);
   padding: 10px 14px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-4);
   box-shadow: var(--shadow-lg);
   font-size: 13.5px;
   font-weight: 500;
@@ -245,5 +359,16 @@ pre code {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 767.5px) {
+  .btn:not(.btn-icon) {
+    min-height: 44px;
+  }
+
+  .btn-icon {
+    width: 44px;
+    height: 44px;
   }
 }

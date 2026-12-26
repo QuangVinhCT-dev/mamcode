@@ -19,25 +19,45 @@
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/theme-switch.css" />
   <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/glossary.css" />
+  <link rel="stylesheet" href="css/glossary-study.css" />
+  <link rel="stylesheet" href="css/course-detail.css" />
   <link rel="stylesheet" href="css/lesson.css" />
-  <link rel="stylesheet" href="css/editor-theme.css" /> 
+  <link rel="stylesheet" href="css/editor-theme.css" />
+  <link rel="stylesheet" href="css/lesson-dark.css" />
 </head>
 <body>
+  <canvas id="universe-canvas" aria-hidden="true"></canvas>
   <div id="app">
     <header class="site-header">
-      <a class="brand-link" href="#/">
+      <a class="brand-link" href="#/" aria-label="MầmCode">
         <img class="brand-mark" src="assets/favicon.svg" alt="" width="30" height="30" />
         Mầm<span>Code</span>
       </a>
       <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="#/" data-nav="home">Trang chủ</a>
-        <a href="#/courses" data-nav="courses">Khóa học</a>
-        <a href="#/glossary" data-nav="glossary"><span class="nav-label-hide-sm">Từ điển</span><span class="sr-only"> thuật ngữ</span></a>
-        <a href="#/progress" data-nav="progress">Tiến độ</a>
+        <a class="nav-btn" href="#/" data-nav="home" aria-current="page">Trang chủ</a>
+        <div class="course-menu" data-course-menu>
+          <div class="course-menu__trigger">
+            <a class="nav-btn" href="#/courses" data-nav="courses">Khóa học</a>
+            <button class="course-menu__toggle" type="button" aria-label="Mở menu khóa học" aria-expanded="false" aria-controls="course-menu-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="course-menu__panel" id="course-menu-panel" hidden>
+            <div class="course-menu__items" data-course-menu-items></div>
+            <a class="course-menu__all" href="#/courses">Tất cả khóa học</a>
+          </div>
+        </div>
+        <a class="nav-btn" href="#/glossary" data-nav="glossary">Từ điển</a>
+        <a class="nav-btn" href="#/progress" data-nav="progress">Tiến độ</a>
       </nav>
       <div class="header-actions">
-        <button class="btn btn-ghost btn-icon" data-action="toggle-theme" aria-label="Đổi chế độ Sáng/Tối">🌙</button>
+        <button class="btn btn-ghost btn-icon" data-action="toggle-universe" aria-label="Tắt nền vũ trụ động" title="Tắt nền vũ trụ động" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-28 12 12)"/></svg>
+        </button>
+        <span class="theme-switch" data-theme-switch></span>
       </div>
     </header>
 
@@ -57,9 +77,14 @@
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closebrackets.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closetag.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/selection/active-line.min.js"></script>
+  <script>
+    if (window.CodeMirror) CodeMirror.defaults.styleActiveLine = true;
+  </script>
 
   <!-- Core -->
   <script src="js/core/namespace.js"></script>
+  <script src="js/ui/course-icons.js"></script>
   <script src="js/core/utils.js"></script>
   <script src="js/core/theme.js"></script>
   <script src="js/core/storage.js"></script>
@@ -116,12 +141,20 @@
 
   <!-- Từ điển tự động & Giao diện -->
   <script src="js/glossary.js"></script>
+  <script src="js/ui/glossary-cards.js"></script>
+  <script src="js/ui/code-highlight.js"></script>
   <script src="js/views/home-view.js"></script>
   <script src="js/views/courses-view.js"></script>
   <script src="js/views/lesson-sidebar.js"></script>
   <script src="js/views/lesson-view.js"></script>
   <script src="js/views/glossary-view.js"></script>
   <script src="js/views/progress-view.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script src="js/ui/universe-bg.js"></script>
+  <script src="js/ui/motion.js"></script>
+  <script src="js/ui/theme-switch.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/ui/course-menu.js"></script>
 </body>
 </html>

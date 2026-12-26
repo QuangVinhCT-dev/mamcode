@@ -1,6 +1,6 @@
-# MầmCode Web V1
+# MầmCode — Học lập trình tương tác tiếng Việt
 
-Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy trong trình duyệt và lưu tiến độ cục bộ. Nội dung V1 đã hoàn thiện đủ năm khóa; sẵn sàng chốt **v1.0.0** sau khi xác nhận các bài mới trên trình duyệt.
+Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy trong trình duyệt và lưu tiến độ cục bộ. Nội dung gồm năm khóa V1; giao diện hiện dùng **V2 Dark Universe** với nền canvas tương tác, theme Sáng/Tối và chuyển động có fallback.
 
 ## Trạng thái V1
 
@@ -10,10 +10,10 @@ Website tĩnh học lập trình tương tác bằng tiếng Việt, chạy tron
 | CSS | 26 | 26/26 PASS trên GitHub Pages |
 | JavaScript | 36 | 36/36 PASS trên GitHub Pages |
 | Python | 30 (`py-01` → `py-30`) | 30/30 PASS |
-| Công cụ nghề nghiệp | 14 (`career-01` → `career-14`) | Chương 1–2: 10/10 PASS; Chương 3: chờ xác nhận |
-| **Tổng nội dung V1** | **142** | **138/138 đã PASS; 4 bài mới chờ xác nhận** |
+| Công cụ nghề nghiệp | 14 (`career-01` → `career-14`) | 14/14 PASS |
+| **Tổng nội dung V1** | **142** | **142/142 PASS** |
 
-Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp đã có đủ 142 bài V1. Trước Chương 3, 138/138 bài đã PASS; bốn bài mới có 40 câu phỏng vấn Junior và cần xác nhận trên Single Runner. Sau khi người dùng xác nhận 14/14 bài Công cụ nghề nghiệp, dự án sẵn sàng chốt **v1.0.0**. V2 dành cho các nâng cấp lớn sau này.
+Cả năm khóa HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp có 142 bài; trạng thái xác nhận lời giải được ghi trong bảng trên.
 
 ## Chạy và kiểm tra
 
@@ -108,6 +108,24 @@ Mỗi file chương hiện chứa các bài của một chương; giữ file m�
 - Bài Python chạy trong Web Worker bằng Pyodide 0.27.7; mỗi lượt chạy có namespace mới, dùng filesystem ảo trong bộ nhớ và dừng sau 5 giây.
 - Dùng Single Runner theo khóa qua `tests/verify-solutions.html?course=...`; trước khi chốt nội dung, xác nhận PASS trong trang kiểm tra.
 
+## Giao diện V2 — Dark Universe
+
+- Dark là theme mặc định: `--bg-0: #000000`, `--bg-1: #07080C`, `--bg-2: #0D0F15`, chữ `#F5F5F7` / `#A1A1A6` / `#8E8E93`, accent `#3DDC97`.
+- Light dùng nền `#FFFFFF` / `#F5F5F7` / `#EBEBEF`, accent `#067A4C` và `--text-3: #636366`. Hai màu Light này đạt tối thiểu 4.5:1 trên các nền giao diện đã định; `color-scheme` và scrollbar đổi theo theme.
+- Canvas 2D trang trí nằm dưới giao diện: `position: fixed; inset: 0; z-index: -1; pointer-events: none`, `aria-hidden="true"`. `html` giữ nền tối, `body` trong suốt; Light ẩn canvas. Phương án `z-index: -1` đã được chốt sau kiểm tra ở Giai đoạn 2; chi tiết tại [`HANDOFF.md`](HANDOFF.md).
+- Nút nền động bật/tắt lưu riêng bằng khóa `mamcode_universe_motion`. API giao diện là `window.MamCode.universe` với `setIntensity(v)`, `pause()`, `resume()`, `burst(x, y)` và `setEnabled(bool)`.
+- GSAP core và ScrollTrigger **3.14.2** nạp bằng classic `<script>` từ jsDelivr trước `universe-bg.js` và `motion.js`. Khi CDN không tải được, hiệu ứng GSAP bị bỏ qua để ứng dụng tiếp tục hoạt động; `prefers-reduced-motion` bỏ qua tween và reveal.
+- Chuyển động được điều phối trong `js/ui/motion.js`; router gọi hook dọn ScrollTrigger cũ trước khi render route mới. Không thêm thư viện ngoài GSAP/ScrollTrigger cho giao diện V2.
+
 ## Định hướng phiên bản
 
-HTML, CSS, JavaScript, Python và Công cụ nghề nghiệp hiện có đủ 142 bài V1 (36 + 26 + 36 + 30 + 14). 138/138 bài đã được xác nhận trước khi thêm bốn bài phỏng vấn; các bài `career-11` → `career-14` cần xác nhận trên Single Runner. Sau khi xác nhận đủ 14/14 bài nghề nghiệp, dự án sẵn sàng chốt **v1.0.0**. Bản V2 dành cho các nâng cấp lớn sau này, chẳng hạn thêm ngôn ngữ lập trình mới và đại tu UI/UX.
+Nội dung học tập vẫn giữ cấu trúc V1; V2 tập trung vào giao diện Dark Universe và chuyển động tinh tế. Hướng dẫn kiểm tra trình duyệt và trạng thái từng giai đoạn được duy trì trong [`HANDOFF.md`](HANDOFF.md).
+## Cập nhật V2.0.0 & Ghi công
+- Chi tiết toàn bộ thay đổi xem tại `CHANGELOG.md` và đặc tả `docs/V2-DESIGN-SPEC.md`.
+- Đợt V2 bổ sung: giao diện Dark Universe, nền sao 2D tương tác, chuyển động GSAP `3.14.2`, công tắc theme, icon Devicon (`assets/icons/`), menu & chi tiết khóa học, lesson dark mode (`code-highlight`), và thẻ học từ điển.
+- Triển khai GitHub Pages có kèm `.nojekyll` ở thư mục gốc.
+
+### Ghi công & Giấy phép
+- **Lucian UX/UI Prompt #447** (`css/theme-switch.css`, `js/ui/theme-switch.js`) — MIT License © 2026 Seokwoooo.
+- **Uiverse** — Thành phần UI tham khảo/tùy biến (thêm tên tác giả/link gốc nếu snippet yêu cầu).
+- **Devicon** (`assets/icons/`) — xem chi tiết tại `assets/icons/LICENSE`.

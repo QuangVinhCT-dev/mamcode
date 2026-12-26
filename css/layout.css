@@ -1,5 +1,58 @@
 /* Bố cục chung: header, vùng nội dung chính, footer */
+/* From Uiverse.io by ShrinilDhorda - https://uiverse.io/ShrinilDhorda/wicked-lionfish-83
+   MIT License, Copyright (c) ShrinilDhorda (Shrinil Dhorda) */
+/* Palette gốc xanh lam: --uv-hover-a: rgba(2,29,78,.681); --uv-hover-b: rgba(31,215,232,.873); --uv-hover-ink: rgb(4,4,38). */
+.nav-btn {
+  --uv-hover-a: rgba(61, 220, 151, 0.72);
+  --uv-hover-b: rgba(61, 220, 151, 0.9);
+  --uv-hover-ink: rgb(4, 18, 12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  outline: none;
+  border-radius: 0.4rem;
+  color: rgb(234, 234, 234);
+  background-color: rgb(14, 14, 26);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.6s, scale 0.6s;
+}
+
+.nav-btn:hover,
+.nav-btn[aria-current="page"] {
+  color: var(--uv-hover-ink);
+  background: linear-gradient(270deg, var(--uv-hover-a) 0%, var(--uv-hover-b) 60%);
+  text-decoration: none;
+}
+
+.nav-btn:visited,
+.nav-btn:focus,
+.nav-btn:active {
+  text-decoration: none;
+}
+
+.nav-btn:active {
+  scale: 0.92;
+}
+
+.nav-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 #app {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -9,14 +62,29 @@
   position: sticky;
   top: 0;
   z-index: 100;
+  overflow: visible;
   height: var(--header-h);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-bottom: 1px solid transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
   gap: 16px;
+  animation: header-scroll-surface linear both;
+  animation-timeline: scroll(root block);
+  animation-range: 0px 72px;
+}
+
+@keyframes header-scroll-surface {
+  from {
+    background-color: transparent;
+    border-color: transparent;
+  }
+  to {
+    background-color: var(--bg-1);
+    border-color: var(--line);
+  }
 }
 
 .brand-link {
@@ -35,7 +103,11 @@
 }
 
 .brand-link span {
-  color: var(--brand-500);
+  color: var(--accent);
+}
+
+[data-theme="light"] .brand-link span {
+  color: var(--brand-600);
 }
 
 .brand-mark {
@@ -51,35 +123,175 @@
 }
 
 .main-nav a {
-  padding: 7px 12px;
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-  font-size: 14px;
+  flex: 0 0 auto;
+}
+
+.course-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.course-menu__trigger {
+  display: flex;
+  align-items: center;
+}
+
+.course-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4);
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.course-menu__toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  transition: transform var(--duration-160) var(--ease-out);
+}
+
+.course-menu:hover .course-menu__toggle svg,
+.course-menu.is-open .course-menu__toggle svg {
+  transform: rotate(180deg);
+}
+
+.course-menu__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.course-menu__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1201;
+  width: min(380px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-6);
+  background: var(--bg-1);
+}
+
+.course-menu__panel[hidden] {
+  display: none;
+}
+
+.course-menu__items {
+  display: grid;
+}
+
+.course-menu__item {
+  --course-color: var(--text-2);
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 7px 10px;
+  border-left: 2px solid var(--course-color);
+  border-radius: var(--radius-2);
+  color: var(--text-1);
+  text-decoration: none;
+}
+
+.course-menu__item[data-course-id="html"] { --course-color: var(--c-html); }
+.course-menu__item[data-course-id="css"] { --course-color: var(--c-css); }
+.course-menu__item[data-course-id="js"] { --course-color: var(--c-js); }
+.course-menu__item[data-course-id="python"] { --course-color: var(--c-py); }
+.course-menu__item[data-course-id="career"] { --course-color: var(--c-dev); }
+
+.course-menu__item:hover,
+.course-menu__item:focus-visible {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+
+.course-menu__item:focus-visible,
+.course-menu__all:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.course-menu__item .course-icon__image {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.course-menu__copy {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.course-menu__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.course-menu__title {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: 13px;
   font-weight: 600;
-  text-decoration: none;
-  transition: background var(--transition), color var(--transition);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.main-nav a:hover {
-  background: var(--surface-alt);
-  color: var(--text);
-  text-decoration: none;
+.course-menu__description {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.main-nav a.is-active {
-  background: var(--brand-50);
-  color: var(--brand-700);
+.course-menu__progress {
+  color: var(--course-color);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-[data-theme="dark"] .main-nav a.is-active {
-  background: rgba(16, 185, 129, 0.16);
-  color: var(--brand-400);
+.course-menu__all {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+}
+
+.universe-toggle {
+  color: var(--text-muted);
+}
+
+.universe-toggle[aria-pressed="true"] {
+  color: var(--text-secondary);
 }
 
 .app-main {
@@ -104,6 +316,10 @@
   color: var(--text-muted);
 }
 
+[data-theme="light"] .site-footer {
+  background: var(--surface);
+}
+
 /* Ẩn footer chung khi đang ở màn hình học 3 cột */
 body.mode-lesson .site-footer {
   display: none;
@@ -123,16 +339,80 @@ body.mode-lesson .site-header {
     font-size: 16px;
   }
 
-  .main-nav a {
-    padding: 6px 8px;
-    font-size: 13px;
-  }
-
-  .main-nav .nav-label-hide-sm {
-    display: none;
+  .nav-btn {
+    padding: 0.45rem 0.35rem;
+    font-size: 0.72rem;
   }
 
   .container {
     padding: 20px 14px 40px;
+  }
+}
+
+@media (max-width: 767.5px) {
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.4;
+  }
+
+  .course-menu__toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .course-menu__panel {
+    position: fixed;
+    top: var(--header-h);
+    left: 12px;
+    width: min(380px, calc(100vw - 24px));
+    transform: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header {
+    padding: 0 6px;
+    gap: 0;
+  }
+
+  .brand-link {
+    gap: 0;
+    font-size: 0;
+  }
+
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+  }
+
+  .main-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .main-nav [data-nav="home"] {
+    display: none;
+  }
+
+  .main-nav .nav-btn {
+    min-width: 0;
+    padding: 0.45rem 0;
+    font-size: 0.62rem;
+    letter-spacing: 0;
+  }
+
+  .header-actions {
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-btn,
+  .course-menu__toggle svg {
+    transition: none;
   }
 }

@@ -1,0 +1,287 @@
+[data-theme="dark"] .lesson-shell {
+  --bg-0: var(--lesson-dark-page);
+  --bg-1: var(--lesson-dark-panel);
+  --bg-2: var(--lesson-dark-card);
+  --bg: var(--lesson-dark-page);
+  --surface: var(--lesson-dark-panel);
+  --surface-alt: var(--lesson-dark-card);
+  --surface-elevated: var(--lesson-dark-card);
+  --lesson-surface: var(--lesson-dark-panel);
+  --border: var(--lesson-dark-border);
+  --border-strong: var(--lesson-dark-control-border);
+  --border-hover: var(--lesson-dark-control-border);
+  --line: var(--lesson-dark-border);
+  --line-strong: var(--lesson-dark-control-border);
+  --text-1: var(--lesson-dark-text);
+  --text-2: var(--lesson-dark-text-secondary);
+  --text-3: var(--lesson-dark-text-muted);
+  --text: var(--lesson-dark-text);
+  --text-secondary: var(--lesson-dark-text-secondary);
+  --text-muted: var(--lesson-dark-text-muted);
+  --text-faint: var(--lesson-dark-text-muted);
+  --code-bg: var(--lesson-dark-code);
+  --console-bg: var(--lesson-dark-code);
+  --console-text: var(--lesson-dark-text);
+  --console-muted: var(--lesson-dark-text-secondary);
+  --success-bg: var(--lesson-dark-pass-bg);
+  --danger-bg: var(--lesson-dark-fail-bg);
+  --warning-bg: var(--lesson-dark-warning-bg);
+  background: var(--lesson-dark-page);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .lesson-topbar,
+[data-theme="dark"] .lesson-shell .mobile-pane-tabs,
+[data-theme="dark"] .lesson-shell .lesson-footer {
+  background: var(--lesson-dark-card);
+  border-color: var(--lesson-dark-border);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .lesson-pane {
+  background: var(--lesson-dark-panel);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .pane-header {
+  background: var(--lesson-dark-card);
+  border-color: var(--lesson-dark-border);
+  color: var(--lesson-dark-text-secondary);
+}
+
+[data-theme="dark"] .lesson-shell .mobile-pane-tabs button {
+  background: var(--lesson-dark-card);
+  border-color: var(--lesson-dark-control-border);
+  color: var(--lesson-dark-text-secondary);
+}
+
+[data-theme="dark"] .lesson-shell .mobile-pane-tabs button:hover,
+[data-theme="dark"] .lesson-shell .mobile-pane-tabs button.active {
+  color: var(--lesson-dark-text);
+  border-color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .req-item,
+[data-theme="dark"] .lesson-shell .solution-box,
+[data-theme="dark"] .lesson-shell .quiz-question,
+[data-theme="dark"] .lesson-shell .quiz-feedback__item,
+[data-theme="dark"] .lesson-shell .lesson-list-item {
+  background: var(--lesson-dark-card);
+  border-color: var(--lesson-dark-control-border);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .req-item.is-pass {
+  background: var(--lesson-dark-pass-bg);
+  border-color: #3DDC97;
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .req-item.is-fail {
+  background: var(--lesson-dark-fail-bg);
+  border-color: #F28B8B;
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .req-item.is-pass .req-item__icon {
+  color: #3DDC97;
+}
+
+[data-theme="dark"] .lesson-shell .req-item.is-fail .req-item__icon {
+  color: #F28B8B;
+}
+
+[data-theme="dark"] .lesson-shell .quiz-option {
+  background: var(--lesson-dark-panel);
+  border-color: var(--lesson-dark-control-border);
+  color: var(--lesson-dark-text-secondary);
+}
+
+[data-theme="dark"] .lesson-shell .quiz-option:hover,
+[data-theme="dark"] .lesson-shell .lesson-list-item:hover {
+  border-color: #3DDC97;
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .quiz-option input {
+  accent-color: #3DDC97;
+}
+
+[data-theme="dark"] .lesson-shell .hint-box {
+  background: var(--lesson-dark-warning-bg);
+  border-left-color: #E8BD76;
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .btn:not(.btn-primary) {
+  background: var(--lesson-dark-card);
+  border-color: var(--lesson-dark-control-border);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .btn:not(.btn-primary):not(:disabled):hover {
+  background: #29364A;
+  border-color: var(--lesson-dark-text-secondary);
+}
+
+[data-theme="dark"] .lesson-shell .btn:disabled {
+  opacity: 1;
+  color: var(--lesson-dark-text-secondary);
+}
+
+[data-theme="dark"] .lesson-shell .lesson-term-chip {
+  display: inline-flex;
+  border: 1px solid var(--lesson-dark-control-border);
+  background: var(--lesson-dark-card);
+  color: var(--lesson-dark-text-secondary);
+  text-decoration: none;
+}
+
+[data-theme="light"] .lesson-shell .lesson-term-chip,
+[data-theme="light"] .lesson-shell .lesson-term-chip:hover,
+[data-theme="light"] .lesson-shell .lesson-term-chip:visited {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+[data-theme="dark"] .lesson-shell .lesson-term-chip:hover,
+[data-theme="dark"] .lesson-shell .lesson-term-chip:focus-visible {
+  border-color: #3DDC97;
+  background: #29364A;
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .lesson-example {
+  border: 1px solid var(--lesson-dark-control-border);
+  background: var(--lesson-dark-code);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .lesson-theory code {
+  border: 1px solid var(--lesson-dark-border);
+  background: var(--lesson-dark-code);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .lesson-example code {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+[data-theme="dark"] .lesson-shell .code-token--tag,
+[data-theme="dark"] .lesson-shell .code-token--property {
+  color: #7DD3FC;
+}
+
+[data-theme="dark"] .lesson-shell .code-token--string {
+  color: #A5D6A7;
+}
+
+[data-theme="dark"] .lesson-shell .code-token--number {
+  color: #FFD08A;
+}
+
+[data-theme="dark"] .lesson-shell .code-token--keyword {
+  color: #80CBC4;
+}
+
+[data-theme="dark"] .lesson-shell .code-token--comment {
+  color: #9BA9BA;
+}
+
+[data-theme="dark"] .lesson-shell .code-token--operator {
+  color: #B6C2D1;
+}
+
+[data-theme="dark"] .lesson-shell .console-panel {
+  background: var(--lesson-dark-code);
+  border-color: var(--lesson-dark-control-border);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .console-panel__head {
+  border-color: var(--lesson-dark-border);
+  color: var(--lesson-dark-text-secondary);
+}
+
+[data-theme="dark"] .lesson-shell .console-line--error {
+  color: #FCA5A5;
+}
+
+[data-theme="dark"] .lesson-shell .console-line--success {
+  color: #3DDC97;
+}
+
+[data-theme="dark"] .lesson-shell .CodeMirror {
+  background: var(--lesson-dark-panel);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .CodeMirror-gutters {
+  background: var(--lesson-dark-card);
+  border-right-color: var(--lesson-dark-control-border);
+}
+
+[data-theme="dark"] .lesson-shell .CodeMirror-linenumber {
+  color: var(--lesson-dark-text-muted);
+}
+
+[data-theme="dark"] .lesson-shell .CodeMirror-cursor {
+  border-left: 2px solid var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .CodeMirror-selected,
+[data-theme="dark"] .lesson-shell .CodeMirror-focused .CodeMirror-selected {
+  background: rgba(61, 220, 151, 0.28);
+}
+
+[data-theme="dark"] .lesson-shell .CodeMirror-activeline-background,
+[data-theme="dark"] .lesson-shell .CodeMirror-activeline-gutter {
+  background: rgba(182, 194, 209, 0.13);
+}
+
+[data-theme="light"] .lesson-shell .CodeMirror-activeline-background,
+[data-theme="light"] .lesson-shell .CodeMirror-activeline-gutter {
+  background: transparent;
+}
+
+[data-theme="dark"] .lesson-shell .editor-fallback {
+  border: 1px solid var(--lesson-dark-control-border);
+  background: var(--lesson-dark-panel);
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell .cm-comment {
+  color: #9BA9BA;
+}
+
+[data-theme="dark"] .lesson-shell .cm-string,
+[data-theme="dark"] .lesson-shell .cm-string-2 {
+  color: #A5D6A7;
+}
+
+[data-theme="dark"] .lesson-shell .cm-keyword,
+[data-theme="dark"] .lesson-shell .cm-atom {
+  color: #80CBC4;
+}
+
+[data-theme="dark"] .lesson-shell .cm-number {
+  color: #FFD08A;
+}
+
+[data-theme="dark"] .lesson-shell .cm-tag,
+[data-theme="dark"] .lesson-shell .cm-attribute,
+[data-theme="dark"] .lesson-shell .cm-def {
+  color: #7DD3FC;
+}
+
+[data-theme="dark"] .lesson-shell .cm-property,
+[data-theme="dark"] .lesson-shell .cm-variable,
+[data-theme="dark"] .lesson-shell .cm-variable-2 {
+  color: var(--lesson-dark-text);
+}
+
+[data-theme="dark"] .lesson-shell :focus-visible {
+  outline-color: #3DDC97;
+}

@@ -2,13 +2,21 @@
 (function () {
   const MC = window.MamCode;
   const KEY = 'mamcode_theme';
+  const MIGRATION_KEY = 'mamcode_v2_theme_migrated';
 
   function getInitialTheme() {
     try {
+      if (localStorage.getItem(MIGRATION_KEY) !== 'true') {
+        localStorage.setItem(KEY, 'dark');
+        localStorage.setItem(MIGRATION_KEY, 'true');
+        return 'dark';
+      }
       const saved = localStorage.getItem(KEY);
       if (saved === 'dark' || saved === 'light') return saved;
-    } catch (e) {}
-    return 'light';
+    } catch (error) {
+      console.warn('Không thể đọc hoặc di chuyển tùy chọn giao diện.', error);
+    }
+    return 'dark';
   }
 
   MC.theme = {
@@ -18,18 +26,18 @@
       const next = mode === 'dark' ? 'dark' : 'light';
       this.current = next;
       document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-
-      // Cập nhật nhãn nút đổi theme nếu có trên trang
-      document.querySelectorAll('[data-action="toggle-theme"]').forEach(function (btn) {
-        btn.textContent = next === 'dark' ? '☀️' : '🌙';
-        btn.title = next === 'dark' ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối';
-        btn.setAttribute('aria-label', btn.title);
-      });
+      try {
+        localStorage.setItem(KEY, next);
+      } catch (error) {
+        console.warn('Không thể lưu tùy chọn giao diện.', error);
+      }
 
       // Đồng bộ theme với CodeMirror nếu đang mở
       if (MC.editor && typeof MC.editor.setTheme === 'function') {
         MC.editor.setTheme(next);
+      }
+      if (MC.universe && typeof MC.universe.setTheme === 'function') {
+        MC.universe.setTheme(next);
       }
     },
 
