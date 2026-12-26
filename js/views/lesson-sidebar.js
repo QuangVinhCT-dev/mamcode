@@ -47,7 +47,7 @@
       '<div class="drawer-panel" role="dialog" aria-label="Danh sách bài học">' +
         '<div class="drawer-panel__head">' +
           '<span>' + esc(course.title) + '</span>' +
-          '<button class="btn btn-ghost btn-icon" data-close-drawer aria-label="Đóng">✕</button>' +
+          '<button class="btn btn-ghost btn-icon" data-close-drawer aria-label="Đóng"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' +
         '</div>' +
         '<div class="drawer-panel__body">' + itemsHtml + '</div>' +
       '</div>';

@@ -9,6 +9,17 @@
   background: transparent;
 }
 
+.lesson-theory a,
+.lesson-theory a:visited,
+.lesson-theory a:hover,
+.lesson-theory a:active {
+  text-decoration: underline;
+}
+
+.lesson-theory a:focus {
+  text-decoration: none;
+}
+
 .lesson-topbar {
   height: var(--header-h);
   flex-shrink: 0;

@@ -66,7 +66,7 @@
 
     const examplesHtml = (lesson.examples || []).map(function (ex) {
       return '<div style="margin-top:8px"><div class="muted" style="font-size:12.5px;font-weight:600">' +
-        esc(ex.label) + '</div><pre><code>' + esc(ex.code) + '</code></pre></div>';
+        esc(ex.label) + '</div><pre class="lesson-example"><code>' + MC.ui.highlightCode(ex.code, lesson.type) + '</code></pre></div>';
     }).join('');
 
     const quizQuestionsHtml = isQuiz ? (lesson.questions || []).map(function (question, index) {
@@ -85,7 +85,7 @@
     const glossaryHtml = (lesson.glossaryTerms || []).length
       ? '<h3 class="lesson-block-title">Thuật ngữ cần nhớ</h3><div style="display:flex;flex-wrap:wrap;gap:6px">' +
         lesson.glossaryTerms.map(function (g) {
-          return '<span class="badge" title="' + esc(g.desc || '') + '">' + esc(g.vi) + ' (' + esc(g.term) + ')</span>';
+          return '<a class="badge lesson-term-chip" href="#/glossary" title="' + esc(g.desc || '') + '">' + esc(g.vi) + ' (' + esc(g.term) + ')</a>';
         }).join('') + '</div>'
       : '';
 
@@ -114,7 +114,7 @@
           '<div class="lesson-topbar__right">' +
             '<a class="btn btn-ghost btn-sm" href="#/glossary" title="Từ điển">Từ điển</a>' +
             '<button class="btn btn-ghost btn-icon universe-toggle" data-action="toggle-universe" aria-label="Tắt nền vũ trụ động" title="Tắt nền vũ trụ động" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-28 12 12)"/></svg></button>' +
-            '<button class="btn btn-ghost btn-icon" data-action="toggle-theme" aria-label="Đổi chế độ Sáng/Tối"></button>' +
+            '<span class="theme-switch" data-theme-switch></span>' +
           '</div>' +
         '</header>' +
 

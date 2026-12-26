@@ -13,17 +13,81 @@
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.55;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--bg-1);
+  color: var(--text-1);
 }
 
 .editor-wrap .CodeMirror-gutters {
-  background: var(--surface-alt);
-  border-right: 1px solid var(--border);
+  background: var(--bg-2);
+  border-right: 1px solid var(--line);
 }
 
 .editor-wrap .CodeMirror-linenumber {
-  color: var(--text-muted);
+  color: var(--text-3);
+}
+
+.editor-wrap .CodeMirror-cursor {
+  border-left-color: var(--text-1);
+}
+
+.editor-wrap .CodeMirror-selected,
+.editor-wrap .CodeMirror-focused .CodeMirror-selected {
+  background: rgba(61, 220, 151, 0.2);
+}
+
+.editor-wrap .CodeMirror .cm-keyword,
+.editor-wrap .CodeMirror .cm-operator {
+  color: #80CBC4;
+}
+
+.editor-wrap .CodeMirror .cm-string,
+.editor-wrap .CodeMirror .cm-string-2 {
+  color: #A5D6A7;
+}
+
+.editor-wrap .CodeMirror .cm-number,
+.editor-wrap .CodeMirror .cm-atom {
+  color: #FFCC80;
+}
+
+.editor-wrap .CodeMirror .cm-comment {
+  color: #A1A1A6;
+}
+
+.editor-wrap .CodeMirror .cm-def,
+.editor-wrap .CodeMirror .cm-variable-2,
+.editor-wrap .CodeMirror .cm-property {
+  color: #90CAF9;
+}
+
+[data-theme="light"] .editor-wrap .CodeMirror-selected,
+[data-theme="light"] .editor-wrap .CodeMirror-focused .CodeMirror-selected {
+  background: rgba(6, 122, 76, 0.16);
+}
+
+[data-theme="light"] .editor-wrap .CodeMirror .cm-keyword,
+[data-theme="light"] .editor-wrap .CodeMirror .cm-operator {
+  color: #005A9C;
+}
+
+[data-theme="light"] .editor-wrap .CodeMirror .cm-string,
+[data-theme="light"] .editor-wrap .CodeMirror .cm-string-2 {
+  color: #176B37;
+}
+
+[data-theme="light"] .editor-wrap .CodeMirror .cm-number,
+[data-theme="light"] .editor-wrap .CodeMirror .cm-atom {
+  color: #8A4B00;
+}
+
+[data-theme="light"] .editor-wrap .CodeMirror .cm-comment {
+  color: #626269;
+}
+
+[data-theme="light"] .editor-wrap .CodeMirror .cm-def,
+[data-theme="light"] .editor-wrap .CodeMirror .cm-variable-2,
+[data-theme="light"] .editor-wrap .CodeMirror .cm-property {
+  color: #174F86;
 }
 
 /* Fallback textarea nếu CDN CodeMirror không tải được */
@@ -37,22 +101,7 @@
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.55;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--bg-1);
+  color: var(--text-1);
   outline: none;
-}
-
-[data-theme="dark"] .editor-wrap .CodeMirror {
-  background: #0f172a;
-  color: #e2e8f0;
-}
-
-[data-theme="dark"] .editor-wrap .CodeMirror-gutters {
-  background: #111827;
-  border-right-color: #1e293b;
-}
-
-[data-theme="light"] .editor-wrap .CodeMirror {
-  background: #ffffff;
-  color: #17202d;
 }
