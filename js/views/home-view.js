@@ -14,13 +14,14 @@
       if (!c) return '';
       const prog = MC.storage.getCourseProgress(cid);
       const firstLesson = c.lessons && c.lessons[0];
+      const courseHref = '#/courses/' + esc(cid);
       const action = firstLesson
-        ? '<a class="btn btn-primary btn-sm" href="#/lesson/' + esc(firstLesson.id) + '">' + (prog.done > 0 ? 'Học tiếp' : 'Bắt đầu học') + '</a>'
+        ? '<a class="btn btn-primary btn-sm" href="' + courseHref + '">' + (prog.done > 0 ? 'Học tiếp' : 'Bắt đầu học') + '</a>'
         : '<span class="badge">' + esc(c.plannedLabel || 'Chưa có bài học') + '</span>';
 
       return (
         '<article class="card">' +
-          '<div class="course-icon">' + esc(c.badge) + '</div>' +
+          '<div class="course-icon">' + MC.courseIcon(cid) + '</div>' +
           '<h3>' + esc(c.title) + '</h3>' +
           '<p>' + esc(c.description) + '</p>' +
           (cid === 'career' ? '<p class="course-highlight">40 câu phỏng vấn Junior</p>' : '') +
