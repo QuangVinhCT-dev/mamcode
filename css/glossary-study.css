@@ -1,0 +1,225 @@
+.glossary-flashcard-wrap {
+  max-width: 720px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.glossary-flashcard-count {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.glossary-flashcard {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  padding: 0;
+  border: 1px solid var(--glossary-control-border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-6);
+  background: var(--bg-1);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.glossary-flashcard__inner {
+  position: relative;
+  display: block;
+  min-height: 258px;
+  transform-style: preserve-3d;
+  transition: transform 360ms ease;
+}
+
+.glossary-flashcard__inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.glossary-flashcard__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.glossary-flashcard__front {
+  background: var(--bg-1);
+}
+
+.glossary-flashcard__back {
+  transform: rotateY(180deg);
+  background: var(--bg-2);
+}
+
+.glossary-flashcard__face strong {
+  font-size: clamp(24px, 5vw, 36px);
+  overflow-wrap: anywhere;
+}
+
+.glossary-flashcard__face > span:last-child {
+  max-width: 540px;
+  color: var(--text-secondary);
+}
+
+.glossary-flashcard__label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.glossary-flashcard__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.glossary-key-help {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.glossary-quiz-card,
+.glossary-quiz-result {
+  max-width: 720px;
+  margin: 18px auto;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-4);
+  background: var(--bg-1);
+}
+
+.glossary-quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.glossary-quiz-card h3,
+.glossary-quiz-result h3 {
+  margin: 0 0 16px;
+  font-size: 21px;
+}
+
+.glossary-quiz-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.glossary-quiz-answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px;
+  border: 1px solid var(--glossary-control-border);
+  border-radius: var(--radius-4);
+  background: var(--bg-2);
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.glossary-quiz-answer > span {
+  display: inline-grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--glossary-control-border);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.glossary-quiz-answer:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.glossary-quiz-answer.is-correct,
+.glossary-quiz-feedback.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--text-1);
+}
+
+.glossary-quiz-answer.is-wrong,
+.glossary-quiz-feedback.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--text-1);
+}
+
+.glossary-quiz-feedback {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border: 1px solid;
+  border-radius: var(--radius-4);
+  font-weight: 600;
+}
+
+.glossary-quiz-result {
+  text-align: center;
+}
+
+.glossary-quiz-result h3 {
+  font-size: clamp(22px, 4vw, 30px);
+}
+
+@media (max-width: 767.5px) {
+  .glossary-page {
+    padding-top: 18px;
+  }
+
+  .glossary-daily {
+    padding: 13px;
+  }
+
+  .glossary-daily__heading,
+  .glossary-study-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .glossary-random {
+    width: 100%;
+  }
+
+  .glossary-list,
+  .glossary-quiz-answers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glossary-quiz-card,
+  .glossary-quiz-result {
+    padding: 14px;
+  }
+
+  .glossary-flashcard__controls .btn {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glossary-item,
+  .glossary-flashcard__inner {
+    transition: none;
+  }
+}
