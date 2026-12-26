@@ -5,6 +5,6 @@ window.MamCode.registerCourse({
   title: 'Python cho người mới',
   badge: 'PY',
   color: '#0d9488',
-  description: 'Khóa Python gồm 30 bài, chạy bằng Pyodide trong Web Worker; Batch 1 đã PASS, Batch 2 chờ xác nhận.',
-  plannedLabel: '30 bài Python hoàn chỉnh — Batch 1 PASS, Batch 2 chờ xác nhận'
+  description: 'Học Python qua các bài tương tác, từ cú pháp cơ bản đến cấu trúc dữ liệu, xử lý tệp và dự án CLI; thực hành trực tiếp trong trình duyệt.',
+  plannedLabel: 'Bài Python thực hành trong trình duyệt'
 });
