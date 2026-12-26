@@ -18,7 +18,10 @@
 
     document.querySelectorAll('.main-nav a').forEach(function (a) {
       const target = a.getAttribute('data-nav');
-      a.classList.toggle('is-active', target === route.name);
+      const isCurrent = target === route.name;
+      a.classList.toggle('is-active', isCurrent);
+      if (isCurrent) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
 
     if (route.name === 'courses') {
@@ -34,6 +37,11 @@
     }
 
     MC.theme.apply(MC.theme.current);
+    if (MC.themeSwitch) {
+      document.querySelectorAll('[data-theme-switch]').forEach(function (container) {
+        MC.themeSwitch.mount(container);
+      });
+    }
     if (MC.universe) {
       MC.universe.setIntensity(route.name === 'home' ? 1 : (isLesson ? 0.18 : 0.55));
       MC.universe.syncButtons();
@@ -42,11 +50,8 @@
     window.scrollTo(0, 0);
   };
 
-  /* Gắn sự kiện đổi Sáng/Tối toàn cục (dùng delegation cho cả header chung lẫn màn hình học) */
+  /* Gắn sự kiện bật/tắt nền vũ trụ toàn cục */
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-action="toggle-theme"]')) {
-      MC.theme.toggle();
-    }
     if (e.target.closest('[data-action="toggle-universe"]') && MC.universe) {
       MC.universe.toggle();
     }

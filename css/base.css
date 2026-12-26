@@ -49,9 +49,15 @@ a {
   text-decoration: none;
 }
 
+a:visited,
+a:hover,
+a:focus,
+a:active {
+  text-decoration: none;
+}
+
 a:hover {
   color: var(--text);
-  text-decoration: underline;
 }
 
 a:active {

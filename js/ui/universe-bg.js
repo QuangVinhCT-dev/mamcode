@@ -3,7 +3,14 @@
   const MC = window.MamCode;
   const canvas = document.getElementById('universe-canvas');
   const context = canvas && canvas.getContext('2d');
-  if (!MC || !canvas || !context) return;
+  if (!context) {
+    console.error('Không thể khởi tạo nền vũ trụ: thiếu namespace, canvas hoặc Canvas 2D.');
+    return;
+  }
+  if (!MC) {
+    console.error('Không thể khởi tạo nền vũ trụ: thiếu namespace MamCode.');
+    return;
+  }
 
   const STORAGE_KEY = 'mamcode_universe_motion';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,6 +35,7 @@
     lastFrame: 0,
     fpsStart: 0,
     fpsFrames: 0,
+    fps: 0,
     quality: 1,
     resizeTimer: 0,
     hideTimer: 0,
@@ -37,9 +45,8 @@
   };
 
   function readPreference() {
-    try {
-      return localStorage.getItem(STORAGE_KEY) !== 'off';
-    } catch (error) {
+    try { return localStorage.getItem(STORAGE_KEY) !== 'off'; }
+    catch (error) {
       console.warn('Không thể đọc tùy chọn nền vũ trụ từ localStorage.', error);
       return true;
     }
@@ -49,8 +56,7 @@
     document.querySelectorAll('[data-action="toggle-universe"]').forEach(function (button) {
       const label = state.enabled ? 'Tắt nền vũ trụ động' : 'Bật nền vũ trụ động';
       button.setAttribute('aria-pressed', String(state.enabled));
-      button.setAttribute('aria-label', label);
-      button.title = label;
+      button.setAttribute('aria-label', label); button.title = label;
     });
   }
 
@@ -59,13 +65,20 @@
   }
 
   function makeStar(depth) {
+    const near = depth > 0.7, middle = depth > 0.3 && !near;
+    const speed = near ? 3 + Math.random() * 5 : (middle ? 1 + Math.random() * 2 : 0.3 + Math.random() * 0.7);
+    const direction = Math.random() * Math.PI * 2;
     return {
       x: Math.random() * state.width,
       y: Math.random() * state.height,
       depth: depth,
-      radius: 0.35 + Math.random() * (depth > 0.7 ? 1.05 : 0.55),
-      alpha: 0.16 + Math.random() * 0.48,
+      radius: near ? 1.2 + Math.random() : (middle ? 0.9 + Math.random() * 0.5 : 0.6 + Math.random() * 0.4),
+      alpha: near ? 0.7 + Math.random() * 0.2 : (middle ? 0.45 + Math.random() * 0.2 : 0.3 + Math.random() * 0.1),
       phase: Math.random() * Math.PI * 2,
+      twinkle: 0.025 + Math.random() * 0.025,
+      period: 3000 + Math.random() * 4000,
+      driftX: Math.cos(direction) * speed,
+      driftY: Math.sin(direction) * speed,
       dx: 0,
       dy: 0,
       vx: 0,
@@ -88,7 +101,7 @@
     farContext.setTransform(state.ratio, 0, 0, state.ratio, 0, 0);
     farContext.clearRect(0, 0, state.width, state.height);
     state.layers[0].forEach(function (star) {
-      farContext.fillStyle = 'rgba(230, 238, 250, ' + star.alpha * 0.62 + ')';
+      farContext.fillStyle = 'rgba(230, 238, 250, ' + star.alpha + ')';
       farContext.fillRect(star.x, star.y, star.radius, star.radius);
     });
   }
@@ -132,46 +145,52 @@
   }
 
   function drawNebula(offsetX, offsetY) {
-    const x = state.width * 0.54 + offsetX * 0.28;
-    const y = state.height * 0.48 + offsetY * 0.28;
-    const radius = Math.max(state.width, state.height) * 0.52;
-    const cloud = context.createRadialGradient(x, y, 0, x, y, radius);
-    cloud.addColorStop(0, 'rgba(132, 151, 176, 0.07)');
-    cloud.addColorStop(0.55, 'rgba(132, 151, 176, 0.025)');
-    cloud.addColorStop(1, 'rgba(132, 151, 176, 0)');
-    context.fillStyle = cloud;
-    context.fillRect(0, 0, state.width, state.height);
+    const radius = Math.max(state.width, state.height) * 0.58;
+    for (let i = 0; i < 2; i += 1) {
+      const teal = i === 0;
+      const drift = reducedMotion.matches ? 0 : Math.sin(performance.now() * 0.000025 + i * 2.4) * 0.035;
+      const x = state.width * ((teal ? 0.28 : 0.76) + drift) + offsetX * 0.28;
+      const y = state.height * ((teal ? 0.38 : 0.67) - drift) + offsetY * 0.28;
+      const color = teal ? '61, 220, 151' : '132, 151, 176';
+      const alpha = teal ? 0.1 : 0.09;
+      const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, 'rgba(' + color + ', ' + alpha + ')');
+      gradient.addColorStop(0.55, 'rgba(' + color + ', ' + alpha * 0.35 + ')');
+      gradient.addColorStop(1, 'rgba(' + color + ', 0)');
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, state.width, state.height);
+    }
+  }
+
+  function drawPointerGlow(pointerX, pointerY) {
+    if (!state.pointerActive) return;
+    const glow = context.createRadialGradient(pointerX, pointerY, 0, pointerX, pointerY, 180);
+    glow.addColorStop(0, 'rgba(61, 220, 151, 0.08)'); glow.addColorStop(1, 'rgba(61, 220, 151, 0)');
+    context.fillStyle = glow;
+    context.fillRect(pointerX - 180, pointerY - 180, 360, 360);
   }
 
   function drawVignette() {
     const radius = Math.max(state.width, state.height) * 0.76;
-    const vignette = context.createRadialGradient(
-      state.width * 0.5, state.height * 0.46, radius * 0.18,
-      state.width * 0.5, state.height * 0.46, radius
-    );
-    vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    vignette.addColorStop(1, 'rgba(0, 0, 0, 0.58)');
-    context.fillStyle = vignette;
-    context.fillRect(0, 0, state.width, state.height);
+    const vignette = context.createRadialGradient(state.width * 0.5, state.height * 0.46, radius * 0.18, state.width * 0.5, state.height * 0.46, radius);
+    vignette.addColorStop(0, 'rgba(0, 0, 0, 0)'); vignette.addColorStop(1, 'rgba(0, 0, 0, 0.22)');
+    context.fillStyle = vignette; context.fillRect(0, 0, state.width, state.height);
   }
 
   function drawConnections(pointerX, pointerY) {
     if (!state.pointerActive || state.intensity <= 0) return;
-    const closeStars = [];
     state.layers[2].forEach(function (star) {
       const x = star.x + star.dx;
       const y = star.y + star.dy;
       const dx = x - pointerX;
       const dy = y - pointerY;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      if (distance <= 140) closeStars.push({ x: x, y: y, distance: distance });
-    });
-    context.lineWidth = 0.65;
-    closeStars.forEach(function (star) {
-      context.strokeStyle = 'rgba(190, 207, 228, ' + (0.11 * (1 - star.distance / 140)) + ')';
+      if (distance > 140) return;
+      context.strokeStyle = 'rgba(190, 207, 228, ' + (0.11 * (1 - distance / 140)) + ')';
+      context.lineWidth = 0.65;
       context.beginPath();
       context.moveTo(pointerX, pointerY);
-      context.lineTo(star.x, star.y);
+      context.lineTo(x, y);
       context.stroke();
     });
   }
@@ -217,7 +236,7 @@
         const dy = pointerY - (star.y + star.dy);
         const distance = Math.sqrt(dx * dx + dy * dy);
         if (distance > 0 && distance < 110) {
-          const force = (1 - distance / 110) * (star.phase % 2 < 1 ? 8 : -8);
+          const force = (1 - distance / 110) * 10;
           star.vx += dx / distance * force * dt;
           star.vy += dy / distance * force * dt;
         }
@@ -228,6 +247,8 @@
       star.vy *= Math.exp(-7 * dt);
       star.dx += star.vx * dt;
       star.dy += star.vy * dt;
+      star.x = (star.x + star.driftX * dt + state.width) % state.width;
+      star.y = (star.y + star.driftY * dt + state.height) % state.height;
     });
   }
 
@@ -243,14 +264,15 @@
     context.clearRect(0, 0, state.width, state.height);
     drawNebula(px, py);
     context.drawImage(farCanvas, 0, 0, farCanvas.width, farCanvas.height, px * 0.2, py * 0.2, state.width, state.height);
+    drawPointerGlow(state.pointerX * state.width, state.pointerY * state.height);
     drawConnections(state.pointerX * state.width, state.pointerY * state.height);
 
     state.layers.slice(1).forEach(function (layer) {
       layer.forEach(function (star) {
-        const drift = reducedMotion.matches ? 0 : Math.sin(now * 0.0007 + star.phase) * 0.28;
-        const x = star.x + star.dx + px * star.depth + drift;
+        const alpha = star.alpha + Math.sin(now * Math.PI * 2 / star.period + star.phase) * star.twinkle;
+        const x = star.x + star.dx + px * star.depth;
         const y = star.y + star.dy + py * star.depth;
-        context.fillStyle = 'rgba(235, 241, 250, ' + star.alpha + ')';
+        context.fillStyle = 'rgba(235, 241, 250, ' + alpha + ')';
         context.fillRect(x, y, star.radius, star.radius);
       });
     });
@@ -268,6 +290,7 @@
   }
 
   function tick() {
+    if (reducedMotion.matches) { stop(); draw(performance.now(), 0); return; }
     if (!state.enabled || state.paused || document.hidden || state.theme !== 'dark') return;
     const now = performance.now();
     const delta = state.lastFrame ? now - state.lastFrame : 16;
@@ -276,7 +299,8 @@
     state.fpsFrames += 1;
     if (!state.fpsStart) state.fpsStart = now;
     if (now - state.fpsStart >= 2000) {
-      if (state.fpsFrames * 1000 / (now - state.fpsStart) < 45 && state.quality > 0.55) {
+      state.fps = state.fpsFrames * 1000 / (now - state.fpsStart);
+      if (state.fps < 45 && state.quality > 0.55) {
         state.quality = Math.max(0.55, state.quality - 0.15);
         rebuildStars();
       }
@@ -322,13 +346,25 @@
 
   function setEnabled(enabled) {
     state.enabled = Boolean(enabled);
-    try {
-      localStorage.setItem(STORAGE_KEY, state.enabled ? 'on' : 'off');
-    } catch (error) {
+    try { localStorage.setItem(STORAGE_KEY, state.enabled ? 'on' : 'off'); }
+    catch (error) {
       console.warn('Không thể lưu tùy chọn nền vũ trụ vào localStorage.', error);
     }
     updateButtons();
     start();
+  }
+
+  function debug() {
+    const result = {
+      enabled: state.enabled,
+      intensity: state.intensity,
+      stars: state.layers.reduce(function (total, layer) { return total + layer.length; }, 0),
+      fps: Math.round((state.tickerActive || state.frameId ? state.fps : 0) * 10) / 10,
+      reducedMotion: reducedMotion.matches
+    };
+    result.canvas = { width: state.width, height: state.height, pixelWidth: canvas.width, pixelHeight: canvas.height };
+    console.info('MamCode.universe.debug()', result);
+    return result;
   }
 
   MC.universe = {
@@ -337,48 +373,28 @@
       state.intensity = Number.isFinite(next) ? Math.max(0, Math.min(1, next)) : 0;
       if (state.enabled && state.theme === 'dark') canvas.style.opacity = String(state.intensity);
     },
-    pause: function () {
-      state.paused = true;
-      stop();
-    },
-    resume: function () {
-      state.paused = false;
-      start();
-    },
+    pause: function () { state.paused = true; stop(); },
+    resume: function () { state.paused = false; start(); },
     burst: addBurst,
     setEnabled: setEnabled,
-    setTheme: function (theme) {
-      state.theme = theme === 'dark' ? 'dark' : 'light';
-      start();
-    },
+    debug: debug,
+    setTheme: function (theme) { state.theme = theme === 'dark' ? 'dark' : 'light'; start(); },
     syncButtons: updateButtons,
-    toggle: function () {
-      setEnabled(!state.enabled);
-    }
+    toggle: function () { setEnabled(!state.enabled); }
   };
 
   window.addEventListener('pointermove', function (event) {
     if (reducedMotion.matches) return;
-    state.targetX = event.clientX / Math.max(window.innerWidth, 1);
-    state.targetY = event.clientY / Math.max(window.innerHeight, 1);
+    state.targetX = event.clientX / Math.max(window.innerWidth, 1); state.targetY = event.clientY / Math.max(window.innerHeight, 1);
     state.pointerActive = true;
   }, { passive: true });
-  window.addEventListener('pointerdown', function (event) {
-    if (event.isPrimary !== false) addBurst(event.clientX, event.clientY);
-  }, { passive: true });
-  window.addEventListener('pointerout', function (event) {
-    if (!event.relatedTarget) state.pointerActive = false;
-  }, { passive: true });
+  window.addEventListener('pointerdown', function (event) { if (event.isPrimary !== false) addBurst(event.clientX, event.clientY); }, { passive: true });
+  window.addEventListener('pointerout', function (event) { if (!event.relatedTarget) state.pointerActive = false; }, { passive: true });
   window.addEventListener('resize', queueResize);
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(queueResize).observe(document.documentElement);
-  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(queueResize).observe(document.documentElement);
   document.addEventListener('visibilitychange', start);
   if (typeof reducedMotion.addEventListener === 'function') reducedMotion.addEventListener('change', start);
   else if (typeof reducedMotion.addListener === 'function') reducedMotion.addListener(start);
 
-  state.enabled = readPreference();
-  resize();
-  updateButtons();
-  start();
+  state.enabled = readPreference(); resize(); updateButtons(); start();
 })();

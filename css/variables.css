@@ -1,6 +1,7 @@
 /* Biến thiết kế MầmCode — Dark Universe mặc định, Titanium Light khi người học chọn */
 :root {
   color-scheme: dark;
+  scrollbar-color: var(--line-strong) var(--bg-0);
 
   --bg-0: #000000;
   --bg-1: #07080C;
@@ -11,6 +12,11 @@
   --text-2: #A1A1A6;
   --text-3: #8E8E93;
   --accent: #3DDC97;
+  --c-html: #FF7A45;
+  --c-css: #54B6E9;
+  --c-js: #F2D04F;
+  --c-py: #3DDC97;
+  --c-dev: #F278A5;
 
   --brand-50: rgba(61, 220, 151, 0.1);
   --brand-100: rgba(61, 220, 151, 0.16);
@@ -47,6 +53,18 @@
   --console-bg: #050609;
   --console-text: #E8E8ED;
   --console-muted: #A1A1A6;
+  --lesson-dark-page: #0F141C;
+  --lesson-dark-panel: #151C26;
+  --lesson-dark-card: #1C2533;
+  --lesson-dark-border: #2E3A4D;
+  --lesson-dark-control-border: #61718A;
+  --lesson-dark-text: #E6EDF3;
+  --lesson-dark-text-secondary: #B6C2D1;
+  --lesson-dark-text-muted: #9BA9BA;
+  --lesson-dark-code: #0B1220;
+  --lesson-dark-pass-bg: #173A32;
+  --lesson-dark-fail-bg: #402630;
+  --lesson-dark-warning-bg: #3B3321;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
@@ -76,6 +94,7 @@
 
 [data-theme="light"] {
   color-scheme: light;
+  scrollbar-color: var(--line-strong) var(--bg-0);
 
   --bg-0: #FFFFFF;
   --bg-1: #F5F5F7;
@@ -86,6 +105,11 @@
   --text-2: #515154;
   --text-3: #636366;
   --accent: #067A4C;
+  --c-html: #B64912;
+  --c-css: #0874A8;
+  --c-js: #8B6800;
+  --c-py: #067A4C;
+  --c-dev: #B43268;
 
   --brand-50: rgba(6, 122, 76, 0.08);
   --brand-100: rgba(6, 122, 76, 0.14);
@@ -126,4 +150,21 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background-color: var(--bg-0);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background-color: var(--bg-0);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg-0);
+  border-radius: var(--radius-8);
+  background-color: var(--line-strong);
 }
